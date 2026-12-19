@@ -1,0 +1,133 @@
+media:
+  input: assets/images/posts
+  output: /assets/images/posts
+  categories: [image]
+
+content:
+  - name: posts
+    label: 文章 (posts)
+    type: collection
+    path: posts
+    filename: "{primary}.qmd"
+    format: yaml-frontmatter
+    exclude:
+      - "*.md"
+    view:
+      fields: [title, date, draft, categories]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布时间
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm"
+      - name: date-modified
+        label: 修改时间
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm"
+      - name: description
+        label: 摘要
+        type: string
+        description: 用于搜索结果和分享卡片预览
+      - name: categories
+        label: 分类标签
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: guide, label: "guide — 指南" }
+            - { value: money, label: "money — 钱" }
+            - { value: mypick, label: "mypick — 正在使用" }
+            - { value: paied, label: "paied — 付费" }
+            - { value: tome-of-xp, label: "tome-of-xp — 实践经验" }
+            - { value: tools, label: "tools — 工具" }
+            - { value: worklog, label: "worklog — 工作内容" }
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: drafts
+    label: 草稿箱 (drafts)
+    type: collection
+    path: drafts
+    filename: "{primary}.qmd"
+    format: yaml-frontmatter
+    view:
+      fields: [title, date, categories]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm"
+      - name: description
+        label: 摘要
+        type: string
+      - name: categories
+        label: 分类标签
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: guide, label: "guide — 指南" }
+            - { value: money, label: "money — 钱" }
+            - { value: mypick, label: "mypick — 正在使用" }
+            - { value: paied, label: "paied — 付费" }
+            - { value: tome-of-xp, label: "tome-of-xp — 实践经验" }
+            - { value: tools, label: "tools — 工具" }
+            - { value: worklog, label: "worklog — 工作内容" }
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: true
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: categories
+    label: 分类页面 (categories)
+    type: collection
+    path: categories
+    filename: "{primary}.qmd"
+    format: yaml-frontmatter
+    view:
+      fields: [title, description]
+      primary: title
+    fields:
+      - name: title
+        label: 分类英文名
+        type: string
+        required: true
+      - name: description
+        label: 分类说明
+        type: string
+      - name: body
+        label: 正文
+        type: code
+        options:
+          language: markdown

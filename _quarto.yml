@@ -17,6 +17,7 @@ project:
     browser: false
   resources:
     - "assets/data/**"
+    - "assets/images/**"
     - "assets/favicons/apple-touch-icon.png"
     - "assets/favicons/favicon-32.png"
     - "assets/js/**"
