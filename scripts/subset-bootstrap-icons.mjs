@@ -32,7 +32,7 @@ const rules = Object.entries(icons)
   .join("\n");
 
 const css = `@font-face {
-  font-display: block;
+  font-display: swap;
   font-family: "bootstrap-icons";
   src: url("./bootstrap-icons-subset.woff2") format("woff2");
 }

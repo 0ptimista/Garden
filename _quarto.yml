@@ -22,7 +22,6 @@ project:
     - "assets/js/**"
     - "assets/social/**"
     - ads.txt
-    - cookieconsent.html
     - title-block.html
     - robots.txt
 execute:

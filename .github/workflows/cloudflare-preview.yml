@@ -36,6 +36,14 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-py311-jupyter-matplotlib
+          restore-keys: |
+            pip-${{ runner.os }}-py311-
+
       - name: Install render dependencies
         run: pip install jupyter matplotlib
 

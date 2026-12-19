@@ -24,22 +24,29 @@ async function walk(dir) {
 }
 
 function extractFrontMatter(source) {
-  if (!source.startsWith("---\n")) {
+  const normalized = source.replace(/^\uFEFF/, "");
+  if (!normalized.startsWith("---\n") && !normalized.startsWith("---\r\n")) {
     return "";
   }
 
-  const end = source.indexOf("\n---", 4);
-  return end === -1 ? "" : source.slice(4, end);
+  const end = normalized.search(/\r?\n---(?:\r?\n|$)/);
+  if (end === -1) {
+    return "";
+  }
+
+  const start = normalized.indexOf("\n") + 1;
+  return normalized.slice(start, end);
 }
 
 function unquote(value) {
   const trimmed = value.trim();
 
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1);
+  if (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 2) {
+    return trimmed.slice(1, -1).replace(/\\(["\\])/g, "$1");
+  }
+
+  if (trimmed.startsWith("'") && trimmed.endsWith("'") && trimmed.length >= 2) {
+    return trimmed.slice(1, -1).replace(/''/g, "'");
   }
 
   return trimmed;
@@ -47,9 +54,10 @@ function unquote(value) {
 
 function parseFrontMatter(frontMatter) {
   const metadata = {};
+  const lines = frontMatter.split(/\r?\n/);
 
-  for (const line of frontMatter.split(/\r?\n/)) {
-    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = lines[i].match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
     if (!match) {
       continue;
     }
@@ -59,7 +67,34 @@ function parseFrontMatter(frontMatter) {
       continue;
     }
 
-    metadata[key] = unquote(rawValue);
+    const trimmed = rawValue.trim();
+
+    if (/^[|>][+-]?$/.test(trimmed)) {
+      const isFolded = trimmed.startsWith(">");
+      const blockLines = [];
+
+      while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1].trim() === "")) {
+        i += 1;
+        blockLines.push(lines[i].trim());
+      }
+
+      while (blockLines.length && blockLines[blockLines.length - 1] === "") {
+        blockLines.pop();
+      }
+
+      metadata[key] = isFolded
+        ? blockLines.filter(Boolean).join(" ")
+        : blockLines.join("\n");
+      continue;
+    }
+
+    let combined = rawValue;
+    while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) {
+      i += 1;
+      combined = `${combined.trim()} ${lines[i].trim()}`;
+    }
+
+    metadata[key] = unquote(combined);
   }
 
   return metadata;

@@ -219,6 +219,15 @@ async function fetchGa4PathMetrics(env, { rangeDays, metricsLimit }) {
       ],
       dimensions: [{ name: "pagePath" }],
       metrics: [{ name: "screenPageViews" }],
+      dimensionFilter: {
+        filter: {
+          fieldName: "pagePath",
+          stringFilter: {
+            matchType: "BEGINS_WITH",
+            value: "/posts/",
+          },
+        },
+      },
       orderBys: [
         {
           metric: { metricName: "screenPageViews" },

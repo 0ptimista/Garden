@@ -38,9 +38,18 @@
     return response.json();
   };
 
+  const isLocalHost = () => {
+    const host = window.location.hostname;
+    return host === "localhost" || host === "127.0.0.1";
+  };
+
   const loadPopularPosts = async (container) => {
     const primary = container.dataset.popularSrc || "/popular.json";
     const fallback = container.dataset.popularFallbackSrc || "/assets/data/popular-posts.json";
+
+    if (isLocalHost()) {
+      return fetchJson(fallback);
+    }
 
     try {
       return await fetchJson(primary);

@@ -20,6 +20,11 @@
      onclick="shareTo('email')">
     <i class="bi bi-envelope-fill"></i>
   </button>
+
+  <button type="button" class="share-btn copy-link" aria-label="复制文章链接" title="复制链接"
+     onclick="copyShareLink(this)">
+    <i class="bi bi-link-45deg"></i>
+  </button>
   
 </div>
 
@@ -53,55 +58,66 @@
   .share-btn:hover { transform: translateY(-2px); }
   .share-btn.x-twitter:hover { color: #000; background: #f0f0f0; }
   .share-btn.telegram:hover  { color: #2481cc; background: #e6f2fa; }
-  .share-btn.linkedin:hover  { color: #0a66c2; background: #e6f0fa; }
   .share-btn.facebook:hover  { color: #1877f2; background: #e7f3ff; }
   .share-btn.email:hover     { color: #d93025; background: #fce8e6; }
-  .share-btn.weibo:hover     { color: #e6162d; background: #fce8e8; }
+  .share-btn.copy-link:hover { color: #1a73e8; background: #e8f0fe; }
+  .share-btn.copy-link.copied { color: #137333; background: #e6f4ea; font-size: 0.85rem; }
 
   body.quarto-dark .share-btn.x-twitter:hover { color: #fdf4c1; background: #45403d; }
   body.quarto-dark .share-btn.telegram:hover  { color: #8ec7ea; background: #293943; }
-  body.quarto-dark .share-btn.linkedin:hover  { color: #8cbff0; background: #263746; }
   body.quarto-dark .share-btn.facebook:hover  { color: #9cc7ff; background: #25364a; }
   body.quarto-dark .share-btn.email:hover     { color: #ffb4a8; background: #4a2e2b; }
-  body.quarto-dark .share-btn.weibo:hover     { color: #ffb4bf; background: #4a2b31; }
+  body.quarto-dark .share-btn.copy-link:hover { color: #9cc7ff; background: #25364a; }
+  body.quarto-dark .share-btn.copy-link.copied { color: #a9e5b7; background: #243b2c; }
 </style>
 
 <script>
 function shareTo(platform) {
-  // 1. 获取当前页面信息
   const url = encodeURIComponent(window.location.href);
   const title = encodeURIComponent(document.title);
   
   let link = "";
 
-  // 2. 根据平台匹配 URL 模式
   switch (platform) {
     case 'x':
-      link = `https://twitter.com/intent/tweet?url=${url}&text=${title}`;
+      link = `https://x.com/intent/tweet?url=${url}&text=${title}`;
       break;
     case 'telegram':
       link = `https://t.me/share/url?url=${url}&text=${title}`;
       break;
-    case 'linkedin':
-      link = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-      break;
     case 'facebook':
       link = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
       break;
-    case 'reddit':
-      link = `https://reddit.com/submit?url=${url}&title=${title}`;
-      break;
-    case 'weibo':
-      link = `http://service.weibo.com/share/share.php?url=${url}&title=${title}`;
-      break;
     case 'email':
-      link = `mailto:?subject=${title}&body=Check this out: ${url}`;
+      link = `mailto:?subject=${title}&body=${url}`;
       break;
     default:
       return;
   }
 
-  // 3. 打开新窗口
-  window.open(link, '_blank', 'width=600,height=400');
+  window.open(link, '_blank', 'width=600,height=400,noopener,noreferrer');
+}
+
+async function copyShareLink(button) {
+  const originalHtml = button.innerHTML;
+  const text = window.location.href;
+
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const input = document.createElement('input');
+    input.value = text;
+    document.body.append(input);
+    input.select();
+    document.execCommand('copy');
+    input.remove();
+  }
+
+  button.classList.add('copied');
+  button.textContent = '已复制';
+  window.setTimeout(() => {
+    button.classList.remove('copied');
+    button.innerHTML = originalHtml;
+  }, 1500);
 }
 </script>
