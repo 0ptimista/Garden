@@ -3,18 +3,13 @@ _site/
 .venv/
 _freeze/
 .env
+.obsidian/
 
 .DS_Store
 
-/.quarto/
 *.quarto_ipynb
 *.quarto_ipynb_1
-
-
 **/*.quarto_ipynb
-<<<<<<< HEAD
+
 /assets/data/content-index.json
 **/.wrangler/
-=======
-.env
->>>>>>> main
