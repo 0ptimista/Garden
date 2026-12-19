@@ -2,7 +2,9 @@ const KV_KEY = "popular.json";
 const DEFAULT_RANGE_DAYS = 180;
 const DEFAULT_LIMIT = 8;
 const DEFAULT_METRICS_LIMIT = 200;
-const DEFAULT_UMAMI_API_BASE = "https://api.umami.is/v1";
+const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
+const GA4_SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
+const GA4_API_BASE = "https://analyticsdata.googleapis.com/v1beta";
 
 export default {
   async fetch(request, env) {
@@ -35,7 +37,7 @@ async function servePopularJson(env) {
     return jsonResponse({
       updatedAt: null,
       rangeDays: getInteger(env.POPULAR_RANGE_DAYS, DEFAULT_RANGE_DAYS),
-      source: "umami",
+      source: "ga4",
       items: [],
     }, {
       headers: cacheHeaders(60),
@@ -60,27 +62,34 @@ async function refreshFromRequest(request, env) {
     return jsonResponse({ error: "unauthorized" }, { status: 401 });
   }
 
-  const payload = await refreshPopularContent(env);
-  return jsonResponse(payload, {
-    headers: { "cache-control": "no-store" },
-  });
+  try {
+    const payload = await refreshPopularContent(env);
+    return jsonResponse(payload, {
+      headers: { "cache-control": "no-store" },
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(JSON.stringify({ event: "popular_content_refresh_failed", error: message }));
+    return jsonResponse(
+      { error: "refresh_failed", message },
+      { status: 500, headers: { "cache-control": "no-store" } },
+    );
+  }
 }
 
 async function refreshPopularContent(env) {
   const startedAt = new Date();
   const rangeDays = getInteger(env.POPULAR_RANGE_DAYS, DEFAULT_RANGE_DAYS);
   const limit = getInteger(env.POPULAR_LIMIT, DEFAULT_LIMIT);
-  const metricsLimit = getInteger(env.UMAMI_METRICS_LIMIT, DEFAULT_METRICS_LIMIT);
-  const endAt = startedAt.getTime();
-  const startAt = endAt - rangeDays * 24 * 60 * 60 * 1000;
+  const metricsLimit = getInteger(env.GA4_METRICS_LIMIT, DEFAULT_METRICS_LIMIT);
 
-  assertRequired(env.UMAMI_API_KEY, "UMAMI_API_KEY");
-  assertRequired(env.UMAMI_WEBSITE_ID, "UMAMI_WEBSITE_ID");
+  assertRequired(env.GA4_SERVICE_ACCOUNT_JSON, "GA4_SERVICE_ACCOUNT_JSON");
+  assertRequired(env.GA4_PROPERTY_ID, "GA4_PROPERTY_ID");
   assertRequired(env.SITE_ORIGIN, "SITE_ORIGIN");
 
   const [contentIndex, metrics] = await Promise.all([
     fetchContentIndex(env),
-    fetchUmamiPathMetrics(env, { startAt, endAt, metricsLimit }),
+    fetchGa4PathMetrics(env, { rangeDays, metricsLimit }),
   ]);
 
   const postsByPath = buildPostLookup(contentIndex.items || []);
@@ -114,7 +123,7 @@ async function refreshPopularContent(env) {
   const payload = {
     updatedAt: startedAt.toISOString(),
     rangeDays,
-    source: "umami",
+    source: "ga4",
     items,
   };
 
@@ -185,27 +194,145 @@ async function fetchQuartoSearchIndex(env) {
   return { items };
 }
 
-async function fetchUmamiPathMetrics(env, { startAt, endAt, metricsLimit }) {
-  const apiBase = (env.UMAMI_API_BASE || DEFAULT_UMAMI_API_BASE).replace(/\/$/, "");
-  const url = new URL(`${apiBase}/websites/${env.UMAMI_WEBSITE_ID}/metrics`);
-  url.searchParams.set("startAt", String(startAt));
-  url.searchParams.set("endAt", String(endAt));
-  url.searchParams.set("type", "path");
-  url.searchParams.set("limit", String(metricsLimit));
+async function fetchGa4PathMetrics(env, { rangeDays, metricsLimit }) {
+  const propertyId = String(env.GA4_PROPERTY_ID).replace(/^properties\//, "").trim();
+  if (!/^\d+$/.test(propertyId)) {
+    throw new Error("GA4_PROPERTY_ID must be a numeric GA4 property ID");
+  }
+
+  const accessToken = await getGoogleAccessToken(env.GA4_SERVICE_ACCOUNT_JSON);
+  const url = `${GA4_API_BASE}/properties/${propertyId}:runReport`;
 
   const response = await fetch(url, {
+    method: "POST",
     headers: {
       accept: "application/json",
-      "x-umami-api-key": env.UMAMI_API_KEY,
+      "content-type": "application/json",
+      authorization: `Bearer ${accessToken}`,
     },
+    body: JSON.stringify({
+      dateRanges: [
+        {
+          startDate: `${rangeDays}daysAgo`,
+          endDate: "today",
+        },
+      ],
+      dimensions: [{ name: "pagePath" }],
+      metrics: [{ name: "screenPageViews" }],
+      orderBys: [
+        {
+          metric: { metricName: "screenPageViews" },
+          desc: true,
+        },
+      ],
+      limit: metricsLimit,
+    }),
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch Umami metrics: ${response.status}`);
+    const detail = await response.text();
+    throw new Error(`Failed to fetch GA4 metrics: ${response.status} ${detail}`);
   }
 
   const data = await response.json();
-  return Array.isArray(data) ? data : [];
+  const rows = Array.isArray(data.rows) ? data.rows : [];
+
+  return rows.map((row) => ({
+    x: row.dimensionValues?.[0]?.value || "",
+    y: Number(row.metricValues?.[0]?.value || 0),
+  }));
+}
+
+async function getGoogleAccessToken(serviceAccountJson) {
+  let serviceAccount;
+  try {
+    serviceAccount = JSON.parse(serviceAccountJson);
+  } catch {
+    throw new Error("GA4_SERVICE_ACCOUNT_JSON is not valid JSON");
+  }
+
+  assertRequired(serviceAccount.client_email, "serviceAccount.client_email");
+  assertRequired(serviceAccount.private_key, "serviceAccount.private_key");
+
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64UrlEncodeJson({ alg: "RS256", typ: "JWT" });
+  const claimSet = base64UrlEncodeJson({
+    iss: serviceAccount.client_email,
+    scope: GA4_SCOPE,
+    aud: GOOGLE_TOKEN_URL,
+    iat: now,
+    exp: now + 3600,
+  });
+  const unsignedJwt = `${header}.${claimSet}`;
+
+  const privateKey = await importPrivateKey(serviceAccount.private_key);
+  const signatureBuffer = await crypto.subtle.sign(
+    "RSASSA-PKCS1-v1_5",
+    privateKey,
+    new TextEncoder().encode(unsignedJwt),
+  );
+  const jwt = `${unsignedJwt}.${base64UrlEncodeBytes(new Uint8Array(signatureBuffer))}`;
+
+  const response = await fetch(GOOGLE_TOKEN_URL, {
+    method: "POST",
+    headers: {
+      "content-type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: jwt,
+    }),
+  });
+
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(`Failed to exchange Google OAuth token: ${response.status} ${detail}`);
+  }
+
+  const data = await response.json();
+  if (!data.access_token) {
+    throw new Error("Google OAuth token response missing access_token");
+  }
+
+  return data.access_token;
+}
+
+async function importPrivateKey(pem) {
+  const normalized = pem
+    .replace(/\\n/g, "\n")
+    .replace(/-----BEGIN PRIVATE KEY-----/g, "")
+    .replace(/-----END PRIVATE KEY-----/g, "")
+    .replace(/\s+/g, "");
+
+  const binary = atob(normalized);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+
+  return crypto.subtle.importKey(
+    "pkcs8",
+    bytes.buffer,
+    {
+      name: "RSASSA-PKCS1-v1_5",
+      hash: "SHA-256",
+    },
+    false,
+    ["sign"],
+  );
+}
+
+function base64UrlEncodeJson(value) {
+  const bytes = new TextEncoder().encode(JSON.stringify(value));
+  return base64UrlEncodeBytes(bytes);
+}
+
+function base64UrlEncodeBytes(bytes) {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
 function buildPostLookup(items) {

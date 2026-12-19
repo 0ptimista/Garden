@@ -26,10 +26,9 @@
   "vars": {
     "SITE_ORIGIN": "https://luozx.org",
     "CONTENT_INDEX_URL": "/assets/data/content-index.json",
-    "UMAMI_API_BASE": "https://api.umami.is/v1",
-    "UMAMI_WEBSITE_ID": "713c9485-413b-4a68-91d3-3a32d926297f",
+    "GA4_PROPERTY_ID": "486999774",
     "POPULAR_RANGE_DAYS": "180",
     "POPULAR_LIMIT": "8",
-    "UMAMI_METRICS_LIMIT": "200"
+    "GA4_METRICS_LIMIT": "200"
   }
 }

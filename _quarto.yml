@@ -99,7 +99,6 @@ format:
     default-image-extension: ""
     include-in-header:
       - file: include/tagmanager-header.html
-      - file: include/umami-analytics.html
       - text: |
           <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
     include-before-body:
