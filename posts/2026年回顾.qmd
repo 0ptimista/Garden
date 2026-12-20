@@ -12,7 +12,7 @@ draft: false
 
 > 有些餐厅分享在了X推文上，可以在推文搜索框中输入[from:luozxdotorg #小吃一口](https://x.com/search?q=from%3Aluozxdotorg%20%23%E5%B0%8F%E5%90%83%E4%B8%80%E5%8F%A3&src=typeahead_click)看到具体的GoogleMap地址。有机会的话，应该会整理一个完整的列表在这个网站上。
 
-总体来讲，今年以来，其他的变化都是迈出了这一步带来的。
+总体来讲，今年以来，其他的变化都由于迈出了这一步带来的。
 
 # 个人能力
 
