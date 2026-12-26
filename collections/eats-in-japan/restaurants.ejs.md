@@ -29,15 +29,17 @@
   const categoryTags = allTagOrder.filter((t) => !attrSet.has(t));
   const attributeTags = allTagOrder.filter((t) => attrSet.has(t));
 
-  // Put richer cards (note -> tweet -> human tags -> area -> rest) first
+  // Put richer cards (recommended -> note -> tweet -> human tags -> area -> rest) first
   const scoreItem = (item) => {
+    const hasRec = item.recommended === true ? 16 : 0;
     const hasNote = item.note ? 8 : 0;
     const hasTweet = item.tweet_url ? 4 : 0;
     const hasHumanTags = Array.isArray(item.tags) && item.tags.length ? 2 : 0;
     const hasArea = item.area ? 1 : 0;
-    return hasNote + hasTweet + hasHumanTags + hasArea;
+    return hasRec + hasNote + hasTweet + hasHumanTags + hasArea;
   };
   const sortedItems = [...items].sort((a, b) => scoreItem(b) - scoreItem(a));
+  const recCount = sortedItems.filter((item) => item.recommended === true).length;
 %>
 <div class="eats-controls">
   <div class="eats-search-row">
@@ -48,7 +50,13 @@
       placeholder="搜店名、区域或备注……"
       aria-label="搜索餐厅"
     />
-    <label class="eats-ai-toggle" title="开启后显示并参与筛选由 AI 根据店名补充的标签（卡片上以虚线标出）">
+    <% if (recCount > 0) { %>
+    <label class="eats-toggle" title="仅显示我特别推荐的店铺">
+      <input type="checkbox" id="eats-only-recommended" />
+      <span>★ 只看推荐（<%= recCount %>）</span>
+    </label>
+    <% } %>
+    <label class="eats-toggle" title="开启后显示并参与筛选由 AI 根据店名补充的标签（卡片上以虚线标出）">
       <input type="checkbox" id="eats-include-ai" />
       <span>包含 AI 补充标签</span>
     </label>
@@ -108,20 +116,26 @@
     <% const humanSearch = [item.name, item.area, item.note, tags.join(" ")].filter(Boolean).join(" ").toLowerCase(); %>
     <% const aiSearch = aiTags.join(" ").toLowerCase(); %>
     <article
-      class="eats-card"
+      class="eats-card<%= item.recommended === true ? ' is-recommended' : '' %>"
       data-tags="<%= tags.join('|') %>"
       data-ai-tags="<%= aiTags.join('|') %>"
+      data-recommended="<%= item.recommended === true ? 'true' : 'false' %>"
       data-search="<%= humanSearch %>"
       data-ai-search="<%= aiSearch %>"
     >
       <div class="eats-card-header">
-        <% if (item.map_url) { %>
-          <a class="eats-card-title" href="<%= item.map_url %>" target="_blank" rel="noopener noreferrer">
-            <span><%= item.name %></span><span class="eats-ext-arrow" aria-hidden="true">↗</span>
-          </a>
-        <% } else { %>
-          <span class="eats-card-title"><%= item.name %></span>
-        <% } %>
+        <div class="eats-card-title-row">
+          <% if (item.map_url) { %>
+            <a class="eats-card-title" href="<%= item.map_url %>" target="_blank" rel="noopener noreferrer">
+              <span><%= item.name %></span><span class="eats-ext-arrow" aria-hidden="true">↗</span>
+            </a>
+          <% } else { %>
+            <span class="eats-card-title"><%= item.name %></span>
+          <% } %>
+          <% if (item.recommended === true) { %>
+            <span class="eats-rec-badge" title="特别推荐">★ 推荐</span>
+          <% } %>
+        </div>
         <% if (item.area) { %>
           <span class="eats-card-area"><%= item.area %></span>
         <% } %>

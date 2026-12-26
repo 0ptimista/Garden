@@ -154,6 +154,11 @@ content:
         label: 区域
         type: string
         description: 如 梅田 / 天满 / 阿倍野（可选）
+      - name: recommended
+        label: 特别推荐
+        type: boolean
+        default: false
+        description: 开启后会在卡片上显示「★ 推荐」徽章并置顶排列
       - name: map_url
         label: Google Maps 链接
         type: string
