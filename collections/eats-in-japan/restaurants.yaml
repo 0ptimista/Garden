@@ -129,6 +129,7 @@
   map_url: https://www.google.com/maps/place/Mika/data=!4m2!3m1!1s0x6000dd0dc27b6de9:0x980310393ab9607e
   tags:
     - 韩式
+  note: 很正宗的韩餐！炸鸡皮薄肉嫩
   ai_tags: []
 - name: 阿倍野台湾キッチン ソウ
   area: 阿倍野
@@ -136,12 +137,14 @@
   tags:
     - cash only
     - 台式
+  note: 非常推荐！可中文对话点餐
   ai_tags: []
 - name: Edobori Chasyu Shokudo
   area: 江户堀
   map_url: https://www.google.com/maps/place/Edobori+Chasyu+Shokudo/data=!4m2!3m1!1s0x6000e7eb696e617b:0x15f2c800494591b7
   tags:
     - 日式
+  note: 日式叉烧定食
   ai_tags: []
 - name: 東京油組総本店 ドーチカ組
   area: 堂岛
@@ -150,20 +153,26 @@
     - 日式
   ai_tags:
     - 连锁店
+  note: 女朋友很爱吃...我觉得一般般
 - name: Shennong Life, MAJI TREATS
   map_url: https://www.google.com/maps/place/Shennong+Life,+MAJI+TREATS/data=!4m2!3m1!1s0x6000dd8c1acff605:0x49b12ec593c43d73
-  tags: []
+  tags:
+    - 台式
+  note: 不推荐，价格贵，分量少，炸鸡排还一般
   ai_tags: []
 - name: Makana Coffee Roasters Tosabori Store
   area: 土佐堀
   map_url: https://www.google.com/maps/place/Makana+Coffee+Roasters+Tosabori+Store/data=!4m2!3m1!1s0x6000e7c78775cd7d:0xeffa8e63eaa56acd
-  ai_tags:
+  tags:
     - 咖啡/早餐
-  tags: []
+  note: 精品咖啡小店
+  ai_tags: []
 - name: 沸点
+  area: 难波
   map_url: https://www.google.com/maps/place/%E6%B2%B8%E7%82%B9/data=!4m2!3m1!1s0x60008f82160d53e5:0xf2c34721f3dac742
   tags:
     - 台式
+  note: 台湾小火锅，味道不错，饮品也有很多可选
   ai_tags: []
 - name: Kaientai Okinawa Chimudon Namba-Sennichimae
   area: 难波/千日前
@@ -200,4 +209,12 @@
 - name: シェルブール
   map_url: https://www.google.com/maps/place/%E3%82%B7%E3%82%A7%E3%83%AB%E3%83%96%E3%83%BC%E3%83%AB/data=!4m2!3m1!1s0x6000e10c2256a5a9:0x1f8d5abef5e52965
   tags: []
+  ai_tags: []
+- name: ライオンカレー 千林店
+  map_url: https://maps.app.goo.gl/b8m71hqjVsmW1Mk17
+  tags:
+    - 日式
+    - 连锁店
+  note: 日式咖喱，肉超多
+  tweet_url: https://x.com/luozxdotorg/status/2131321456806228455?R5=6WmLMgnTc0m6OLI_iwE&s=20
   ai_tags: []
