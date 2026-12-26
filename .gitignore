@@ -13,3 +13,5 @@ _freeze/
 
 /assets/data/content-index.json
 **/.wrangler/
+
+/.quarto/
