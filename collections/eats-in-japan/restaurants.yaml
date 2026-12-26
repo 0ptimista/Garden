@@ -180,36 +180,45 @@
   tags:
     - 自助/放题
     - 居酒屋
-  ai_tags:
     - 日式
+  note: 主打冲绳主题的居酒屋
+  ai_tags: []
 - name: Cheese Meat
   map_url: https://www.google.com/maps/place/Cheese+Meat/data=!4m2!3m1!1s0x6000dd0078086807:0xb12a582badcd069c
   tags:
     - 自助/放题
+  note: 推荐尝试
   ai_tags: []
 - name: Morisawa Coffee
   map_url: https://www.google.com/maps/place/Morisawa+Coffee/data=!4m2!3m1!1s0x6000e1132e7fd80d:0xec471cfd9e833ff1
-  ai_tags:
+  tags:
     - 咖啡/早餐
-  tags: []
+  note: 请一定试试炒蛋吐司！
+  ai_tags: []
 - name: Kissa Garo
   map_url: https://www.google.com/maps/place/Kissa+Garo/data=!4m2!3m1!1s0x6000e75ef0f40001:0x5d9f36b6a0af418c
-  ai_tags:
+  tags:
     - 咖啡/早餐
-  tags: []
+    - cash only
+  ai_tags: []
 - name: Nest
   map_url: https://www.google.com/maps/place/Nest/data=!4m2!3m1!1s0x6000ddaeb3508af7:0xba343a5ab84a4414
-  tags: []
+  tags:
+    - 咖啡/早餐
+    - cash only
   ai_tags: []
 - name: Monzen Coffee
   map_url: https://www.google.com/maps/place/Monzen+Coffee/data=!4m2!3m1!1s0x6000dd2a102a546d:0x23693d046b345af
-  ai_tags:
+  tags:
     - 咖啡/早餐
-  tags: []
+  ai_tags: []
 - name: シェルブール
   map_url: https://www.google.com/maps/place/%E3%82%B7%E3%82%A7%E3%83%AB%E3%83%96%E3%83%BC%E3%83%AB/data=!4m2!3m1!1s0x6000e10c2256a5a9:0x1f8d5abef5e52965
+  ai_tags:
+    - 咖啡/早餐
+    - cash only
+  note: 性价比高！
   tags: []
-  ai_tags: []
 - name: ライオンカレー 千林店
   map_url: https://maps.app.goo.gl/b8m71hqjVsmW1Mk17
   tags:
