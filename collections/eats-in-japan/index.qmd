@@ -252,12 +252,15 @@ draft: false
   opacity: 0.85;
 }
 
-.eats-card-note {
+#eats-grid .eats-card-note {
   margin: 0;
-  font-size: 0.78rem;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.82rem;
+  font-weight: 400;
   line-height: 1.45;
   color: var(--garden-muted);
-  opacity: 0.9;
+  text-align: left;
+  opacity: 0.88;
 }
 
 .eats-card-footer {
