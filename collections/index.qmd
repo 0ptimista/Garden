@@ -1,0 +1,42 @@
+---
+title: 清单与收藏
+description: "数字花园里持续更新的活文档与清单集合：外部文章、去过的餐厅、常用工具等。"
+page-layout: full
+toc: false
+author: ""
+draft: false
+---
+
+这里放的是**持续养护、不按时间线封存**的清单与收藏。它们不是单篇博客文章，而是会随着日常体验慢慢长大的活文档。
+
+:::: {.home-category-grid}
+::: {.home-category}
+<div class="home-category-kind">阅读</div>
+
+### [读到的好文章](/collections/starred-articles/){.no-external}
+
+我在其他博客、个人网站和文章里读到、觉得值得留下的内容，按主题分组，作为这个花园的外部养分。
+
+<div class="home-category-entry">→ [查看全部](/collections/starred-articles/){.no-external}</div>
+:::
+
+::: {.home-category}
+<div class="home-category-kind">饮食</div>
+
+### [日本去过的餐厅](/collections/eats-in-japan/){.no-external}
+
+吃过并顺手记录的餐厅清单，补上了 Google Maps 分享列表里看不到的 `cash only`、`自助/放题` 等标签，支持多标签组合筛选。
+
+<div class="home-category-entry">→ [查看全部](/collections/eats-in-japan/){.no-external}</div>
+:::
+
+::: {.home-category}
+<div class="home-category-kind">工具</div>
+
+### [Luozx 的工具箱](/pages/toolbox.qmd){.no-external}
+
+平时在用、顺手推荐的软件和效率工具汇总。
+
+<div class="home-category-entry">→ [查看全部](/pages/toolbox.qmd){.no-external}</div>
+:::
+::::

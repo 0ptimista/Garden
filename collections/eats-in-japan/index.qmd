@@ -1,0 +1,503 @@
+---
+title: 日本去过的餐厅
+description: "个人吃过并顺手记录的餐厅清单，保留了 cash only、自助/放题、菜系等筛选标签，点击店名可直达 Google Maps。"
+page-layout: full
+toc: false
+author: ""
+listing:
+  id: eats-list
+  contents: ./restaurants.yaml
+  template: ./restaurants.ejs.md
+  sort-ui: false
+  filter-ui: false
+draft: false
+---
+
+::: {.eats-intro}
+这里收集我自己去过的餐厅，补上了 Google Maps 分享列表里看不到的标签（例如 `cash only`、`自助/放题` 等）。支持**多标签组合筛选**、**点击卡片标签直筛**，筛选条件会同步到 URL 方便直接分享。
+
+[在 Google Maps 中打开原列表 ↗](https://maps.app.goo.gl/fkLvNMEsA5vxEDWJ6){.eats-maps-btn target="_blank" rel="noopener noreferrer"}
+:::
+
+:::{#eats-list}
+:::
+
+<style>
+.eats-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-start;
+}
+
+.eats-intro p {
+  margin: 0;
+}
+
+.eats-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.85rem;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 0.4rem;
+  background: var(--garden-surface-raised);
+  text-decoration: none;
+  font-size: 0.88rem;
+  margin-top: 0.15rem;
+}
+
+.eats-maps-btn:hover {
+  border-color: var(--garden-link);
+}
+
+.eats-controls {
+  margin: 1.35rem 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.eats-search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.eats-search-input {
+  flex: 1 1 200px;
+  max-width: 320px;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 0.4rem;
+  background: var(--garden-surface-raised);
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+.eats-ai-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.86rem;
+  color: var(--garden-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.eats-ai-toggle input {
+  accent-color: var(--garden-link);
+  cursor: pointer;
+}
+
+.eats-ai-hint {
+  font-size: 0.78rem;
+  color: var(--garden-muted);
+  opacity: 0.85;
+}
+
+.eats-count {
+  font-size: 0.88rem;
+  color: var(--garden-muted);
+}
+
+.eats-reset-btn {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--garden-link);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.eats-reset-btn:hover {
+  border-color: var(--garden-link);
+}
+
+.eats-filter-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.eats-filter-label {
+  flex: 0 0 2.2rem;
+  padding-top: 0.32rem;
+  font-size: 0.8rem;
+  color: var(--garden-muted);
+}
+
+.eats-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.eats-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 999px;
+  background: var(--garden-surface-raised);
+  color: inherit;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.eats-chip[hidden] {
+  display: none;
+}
+
+.eats-chip:hover {
+  border-color: var(--garden-link);
+}
+
+.eats-chip.is-active {
+  background: var(--garden-link);
+  border-color: var(--garden-link);
+  color: #fff;
+}
+
+.eats-chip[data-ai-only="true"] {
+  border-style: dashed;
+}
+
+.eats-chip-count {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.eats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.eats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.82rem 0.95rem;
+  border: 1px solid var(--garden-border);
+  border-radius: 0.45rem;
+  background: var(--garden-surface-raised);
+}
+
+.eats-card[hidden] {
+  display: none;
+}
+
+.eats-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.eats-card-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  font-weight: 600;
+  font-size: 0.96rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.eats-card-title:hover {
+  text-decoration: underline;
+}
+
+.eats-ext-arrow {
+  font-size: 0.78em;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.eats-card-title:hover .eats-ext-arrow {
+  opacity: 0.85;
+}
+
+.eats-card-area {
+  font-size: 0.78rem;
+  color: var(--garden-muted);
+}
+
+.eats-card-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--garden-muted);
+}
+
+.eats-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  padding-top: 0.1rem;
+}
+
+#eats-grid:not(.show-ai) .eats-footer-ai-only {
+  display: none;
+}
+
+.eats-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.eats-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--garden-border-strong);
+  background: transparent;
+  font-size: 0.76rem;
+  color: var(--garden-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.eats-tag:hover {
+  border-color: var(--garden-link);
+  color: var(--garden-link);
+}
+
+.eats-tag.is-active {
+  border-color: var(--garden-link);
+  color: var(--garden-link);
+  font-weight: 600;
+}
+
+.eats-tag-ai {
+  border-style: dashed;
+  opacity: 0.88;
+}
+
+#eats-grid:not(.show-ai) .eats-tag-ai {
+  display: none;
+}
+
+.eats-ai-badge {
+  font-size: 0.62rem;
+  line-height: 1;
+  padding: 0.08rem 0.24rem;
+  border-radius: 0.22rem;
+  border: 1px solid var(--garden-border);
+  opacity: 0.8;
+}
+
+.eats-tweet-link {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.eats-empty {
+  margin-top: 1.5rem;
+  color: var(--garden-muted);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .eats-filter-group {
+    align-items: center;
+  }
+
+  .eats-filter-label {
+    padding-top: 0;
+  }
+
+  .eats-filter-bar {
+    flex: 1;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    scrollbar-width: none;
+  }
+
+  .eats-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const initEatsFilter = () => {
+    const searchInput = document.getElementById("eats-search");
+    const aiToggle = document.getElementById("eats-include-ai");
+    const aiHint = document.getElementById("eats-ai-hint");
+    const resetBtn = document.getElementById("eats-reset");
+    const grid = document.getElementById("eats-grid");
+    const countEl = document.getElementById("eats-count");
+    const emptyEl = document.getElementById("eats-empty");
+    const chips = [...document.querySelectorAll(".eats-chip")];
+    const cardTagsBtns = [...document.querySelectorAll(".eats-tag")];
+    const cards = [...document.querySelectorAll(".eats-card")];
+
+    if (!chips.length || !cards.length || !grid) {
+      return;
+    }
+
+    const activeTags = new Set();
+
+    // Initialize state from URL query params
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("ai") === "1" && aiToggle) {
+      aiToggle.checked = true;
+    }
+    if (params.get("q") && searchInput) {
+      searchInput.value = params.get("q");
+    }
+    for (const t of params.getAll("tag")) {
+      if (t) activeTags.add(t);
+    }
+
+    const syncUrl = (includeAi, query) => {
+      const next = new URLSearchParams();
+      if (includeAi) next.set("ai", "1");
+      if (query) next.set("q", query);
+      for (const t of activeTags) {
+        next.append("tag", t);
+      }
+      const qs = next.toString();
+      const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.replaceState(null, "", url);
+    };
+
+    const applyFilters = (updateUrl = true) => {
+      const includeAi = Boolean(aiToggle?.checked);
+      const rawQuery = (searchInput?.value || "").trim();
+      const query = rawQuery.toLowerCase();
+      grid.classList.toggle("show-ai", includeAi);
+
+      if (aiHint) {
+        aiHint.hidden = !includeAi;
+      }
+
+      // Update filter chips visibility & counts based on AI toggle
+      chips.forEach((chip) => {
+        const tag = chip.dataset.tag;
+        if (tag === "__all__") {
+          return;
+        }
+        const humanCount = Number(chip.dataset.humanCount || "0");
+        const totalCount = Number(chip.dataset.totalCount || "0");
+        const aiOnly = chip.dataset.aiOnly === "true";
+        const countSpan = chip.querySelector(".eats-chip-count");
+
+        if (aiOnly && !includeAi) {
+          chip.hidden = true;
+          activeTags.delete(tag);
+        } else {
+          chip.hidden = false;
+        }
+
+        if (countSpan) {
+          countSpan.textContent = String(includeAi ? totalCount : humanCount);
+        }
+      });
+
+      let visible = 0;
+      for (const card of cards) {
+        const humanTags = card.dataset.tags ? card.dataset.tags.split("|") : [];
+        const aiTags = card.dataset.aiTags ? card.dataset.aiTags.split("|") : [];
+        const effectiveTags = includeAi ? [...humanTags, ...aiTags] : humanTags;
+
+        const searchBlob = includeAi
+          ? `${card.dataset.search || ""} ${card.dataset.aiSearch || ""}`
+          : (card.dataset.search || "");
+
+        const matchesTags = [...activeTags].every((tag) => effectiveTags.includes(tag));
+        const matchesQuery = !query || searchBlob.includes(query);
+        const show = matchesTags && matchesQuery;
+        card.hidden = !show;
+        if (show) {
+          visible += 1;
+        }
+      }
+
+      chips.forEach((chip) => {
+        const tag = chip.dataset.tag;
+        if (tag === "__all__") {
+          chip.classList.toggle("is-active", activeTags.size === 0);
+        } else {
+          chip.classList.toggle("is-active", activeTags.has(tag));
+        }
+      });
+
+      cardTagsBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", activeTags.has(btn.dataset.tag));
+      });
+
+      if (resetBtn) {
+        resetBtn.hidden = activeTags.size === 0 && !rawQuery;
+      }
+
+      if (countEl) {
+        countEl.textContent = visible === cards.length
+          ? `共 ${cards.length} 家`
+          : `显示 ${visible} / ${cards.length} 家`;
+      }
+
+      if (emptyEl) {
+        emptyEl.hidden = visible !== 0;
+      }
+
+      if (updateUrl) {
+        syncUrl(includeAi, rawQuery);
+      }
+    };
+
+    const toggleTag = (tag) => {
+      if (tag === "__all__") {
+        activeTags.clear();
+      } else if (activeTags.has(tag)) {
+        activeTags.delete(tag);
+      } else {
+        activeTags.add(tag);
+      }
+      applyFilters(true);
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => toggleTag(chip.dataset.tag));
+    });
+
+    cardTagsBtns.forEach((btn) => {
+      btn.addEventListener("click", () => toggleTag(btn.dataset.tag));
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      activeTags.clear();
+      if (searchInput) searchInput.value = "";
+      applyFilters(true);
+    });
+
+    aiToggle?.addEventListener("change", () => applyFilters(true));
+    searchInput?.addEventListener("input", () => applyFilters(true));
+
+    applyFilters(false);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initEatsFilter);
+  } else {
+    initEatsFilter();
+  }
+})();
+</script>

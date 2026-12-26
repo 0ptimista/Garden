@@ -49,6 +49,9 @@ website:
       - icon: twitter-x
         href: https://x.com/luozxdotorg
         aria-label: X / Twitter
+      - icon: instagram
+        href: https://www.instagram.com/luozx.jp/
+        aria-label: Instagram
       - icon: telegram
         href: https://t.me/backyardofthatman
         aria-label: Telegram channel

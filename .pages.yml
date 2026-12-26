@@ -138,3 +138,68 @@ content:
         type: code
         options:
           language: markdown
+
+  - name: eats
+    label: 餐厅清单 (eats)
+    type: file
+    path: collections/eats-in-japan/restaurants.yaml
+    format: yaml
+    list: true
+    fields:
+      - name: name
+        label: 店名
+        type: string
+        required: true
+      - name: area
+        label: 区域
+        type: string
+        description: 如 梅田 / 天满 / 阿倍野（可选）
+      - name: map_url
+        label: Google Maps 链接
+        type: string
+        description: 粘贴 Google Maps 分享链接或地点网址
+      - name: tags
+        label: 人工标签
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - { value: "日式", label: "日式" }
+            - { value: "中餐", label: "中餐" }
+            - { value: "台式", label: "台式" }
+            - { value: "泰式", label: "泰式" }
+            - { value: "韩式", label: "韩式" }
+            - { value: "居酒屋", label: "居酒屋" }
+            - { value: "咖啡/早餐", label: "咖啡/早餐" }
+            - { value: "甜品", label: "甜品" }
+            - { value: "cash only", label: "cash only" }
+            - { value: "自助/放题", label: "自助/放题" }
+            - { value: "连锁店", label: "连锁店" }
+      - name: ai_tags
+        label: AI 补充标签
+        type: select
+        description: 仅在开启「包含 AI 补充标签」时显示并参与筛选
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - { value: "日式", label: "日式" }
+            - { value: "中餐", label: "中餐" }
+            - { value: "台式", label: "台式" }
+            - { value: "泰式", label: "泰式" }
+            - { value: "韩式", label: "韩式" }
+            - { value: "居酒屋", label: "居酒屋" }
+            - { value: "咖啡/早餐", label: "咖啡/早餐" }
+            - { value: "甜品", label: "甜品" }
+            - { value: "cash only", label: "cash only" }
+            - { value: "自助/放题", label: "自助/放题" }
+            - { value: "连锁店", label: "连锁店" }
+      - name: note
+        label: 备注
+        type: string
+        description: 一句话评价或推荐菜（可选）
+      - name: tweet_url
+        label: X 推文链接
+        type: string
+        description: 关联的 X 推文地址（可选）
