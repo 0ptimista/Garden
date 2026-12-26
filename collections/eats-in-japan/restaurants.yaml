@@ -252,7 +252,7 @@
   note: 性价比高！
   tags: []
 - name: ライオンカレー 千林店
-  recommended: false
+  recommended: true
   map_url: https://maps.app.goo.gl/b8m71hqjVsmW1Mk17
   tags:
     - 日式
