@@ -1,4 +1,5 @@
 - name: Beijing cuisine Joen
+  recommended: false
   map_url: https://www.google.com/maps/place/Beijing+cuisine+Joen/data=!4m2!3m1!1s0x6000e6f06b8a5d7b:0x5a08a761a8d446df
   tags:
     - 中餐
@@ -6,6 +7,7 @@
     - 中餐
   note: 不推荐
 - name: 鸡汤荞麦面 座银总店
+  recommended: false
   map_url: https://www.google.com/maps/place/%E9%B8%A1%E6%B1%A4%E8%8D%9E%E9%BA%A6%E9%9D%A2+%E5%BA%A7%E9%93%B6%E6%80%BB%E5%BA%97/data=!4m2!3m1!1s0x6000e6fa8e4ea0db:0x5ee902147b7ba4ff
   tags:
     - cash only
@@ -13,23 +15,27 @@
   ai_tags:
     - 日式
 - name: Taitanmen Dakishimetai
+  recommended: false
   map_url: https://www.google.com/maps/place/Taitanmen+Dakishimetai/data=!4m2!3m1!1s0x6000e7733734dd87:0xbf6a3ba61991f888
   tags:
     - 日式
   note: 鲷鱼汤米饭比面好吃
   ai_tags: []
 - name: Seattle's Best Coffee
+  recommended: false
   map_url: https://www.google.com/maps/place/Seattle's+Best+Coffee/data=!4m2!3m1!1s0x6000e6f06f0000d3:0xaac77007afe74182
   tags:
     - 咖啡/早餐
   ai_tags: []
 - name: imakaraICE
+  recommended: false
   map_url: https://www.google.com/maps/place/imakaraICE/data=!4m2!3m1!1s0x6000ddf655f9acc5:0x398a9d53c1117065
   tags:
     - 甜品
   note: 下午开到晚上的一家小冰淇淋店。
   ai_tags: []
 - name: Boston
+  recommended: false
   map_url: https://www.google.com/maps/place/Boston/data=!4m2!3m1!1s0x6000dd83c7d4f2bb:0xe27122300c68f3d8
   tags:
     - 连锁店
@@ -38,6 +44,7 @@
   ai_tags: []
 - name: ChediI Luang Kitahorie
   area: 北堀江
+  recommended: false
   map_url: https://www.google.com/maps/place/ChediI+Luang+Kitahorie/data=!4m2!3m1!1s0x6000e705aa7c0439:0xcce531c02d8de69b
   tags:
     - 自助/放题
@@ -46,6 +53,7 @@
   ai_tags: []
 - name: bb.Q OLIVE CHICKEN cafe JR Temma eki-mae
   area: 天满
+  recommended: false
   map_url: https://www.google.com/maps/place/bb.Q+OLIVE+CHICKEN+cafe+JR+Temma+eki-mae/data=!4m2!3m1!1s0x6000e76ebc92e4a1:0x622efbef79adeca8
   tags:
     - 韩式
@@ -54,6 +62,7 @@
   ai_tags: []
 - name: Doutor Coffee Tenma-eki-mae ( JR Temma Station )
   area: 天满
+  recommended: false
   map_url: https://www.google.com/maps/place/Doutor+Coffee+Tenma-eki-mae+(+JR+Temma+Station+)/data=!4m2!3m1!1s0x6000e6c74bbf785f:0xb996111e3cd00d33
   tags:
     - 连锁店
@@ -64,6 +73,7 @@
   ai_tags: []
 - name: つくもうどん 天神橋店
   area: 天神桥
+  recommended: false
   map_url: https://www.google.com/maps/place/%E3%81%A4%E3%81%8F%E3%82%82%E3%81%86%E3%81%A9%E3%82%93+%E5%A4%A9%E7%A5%9E%E6%A9%8B%E5%BA%97/data=!4m2!3m1!1s0x6000e7a18041007b:0x4dbb98edee46d78f
   tags:
     - 日式
@@ -71,12 +81,14 @@
   note: 在日本吃到最好吃的乌冬面了！大阪似乎只有一家，另外的在京都
   ai_tags: []
 - name: カフェシェル
+  recommended: false
   map_url: https://www.google.com/maps/place/%E3%82%AB%E3%83%95%E3%82%A7%E3%82%B7%E3%82%A7%E3%83%AB/data=!4m2!3m1!1s0x6000dd5b5c3a7e93:0x1ce56adec7ae76db
   tags:
     - cash only
     - 咖啡/早餐
   ai_tags: []
 - name: Caffe Blanc
+  recommended: false
   map_url: https://www.google.com/maps/place/Caffe+Blanc/data=!4m2!3m1!1s0x6000dd2d2044966b:0xd53a10b74a910845
   tags:
     - cash only
@@ -84,6 +96,7 @@
   note: 价格稍贵，老板很热情，总是爱给用餐后的客户拍照发到IG做宣传
   ai_tags: []
 - name: LOAFF
+  recommended: false
   map_url: https://www.google.com/maps/place/LOAFF/data=!4m2!3m1!1s0x6000e71c209a05eb:0xb6a96ad5f3175095
   tags:
     - 咖啡/早餐
@@ -91,18 +104,21 @@
   ai_tags: []
 - name: カヌレと、天王寺店
   area: 天王寺
+  recommended: false
   map_url: https://www.google.com/maps/place/%E3%82%AB%E3%83%8C%E3%83%AC%E3%81%A8%E3%80%81%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%BA%97/data=!4m2!3m1!1s0x6000dd003317eadb:0xc8c007b45611b698
   tags:
     - 甜品
   note: 可露丽（法式甜品）专卖店
   ai_tags: []
 - name: SHEN中菜飯酒
+  recommended: false
   map_url: https://www.google.com/maps/place/SHEN%E4%B8%AD%E8%8F%9C%E9%A3%AF%E9%85%92/data=!4m2!3m1!1s0x6000dd4468ca8621:0xed59d742614ea85b
   tags:
     - 中餐
   note: 味道比较ok的川菜，就是位置稍微有点危险，不要太晚去。
   ai_tags: []
 - name: Gushan
+  recommended: false
   map_url: https://www.google.com/maps/place/Gushan/data=!4m2!3m1!1s0x6000e668f44b1c3f:0x7767fc241f30918d
   tags:
     - 台式
@@ -110,6 +126,7 @@
   ai_tags: []
 - name: Hatena Thai Restaurant
   area: 心斋桥
+  recommended: false
   map_url: https://www.google.com/maps/place/Hatena+Thai+Restaurant/data=!4m2!3m1!1s0x6000e716efa96525:0x4761f44e7676fe6d
   tags:
     - 泰式
@@ -117,6 +134,7 @@
   ai_tags: []
 - name: Umeda Maguro Ichiba
   area: 梅田
+  recommended: false
   map_url: https://www.google.com/maps/place/Umeda+Maguro+Ichiba/data=!4m2!3m1!1s0x6000e68b1a8a95fd:0x3bdbd9c324cc5e58
   tags:
     - 日式
@@ -126,6 +144,7 @@
   tweet_url: https://x.com/luozxdotorg/status/2133432678783594657?R5=uhVir_WCpHqpiEHsOM0&s=20
   ai_tags: []
 - name: Mika
+  recommended: false
   map_url: https://www.google.com/maps/place/Mika/data=!4m2!3m1!1s0x6000dd0dc27b6de9:0x980310393ab9607e
   tags:
     - 韩式
@@ -133,6 +152,7 @@
   ai_tags: []
 - name: 阿倍野台湾キッチン ソウ
   area: 阿倍野
+  recommended: true
   map_url: https://www.google.com/maps/place/%E9%98%BF%E5%80%8D%E9%87%8E%E5%8F%B0%E6%B9%BE%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+%E3%82%BD%E3%82%A6/data=!4m2!3m1!1s0x6000dd0011743475:0x45330a4935e98b21
   tags:
     - cash only
@@ -141,6 +161,7 @@
   ai_tags: []
 - name: Edobori Chasyu Shokudo
   area: 江户堀
+  recommended: false
   map_url: https://www.google.com/maps/place/Edobori+Chasyu+Shokudo/data=!4m2!3m1!1s0x6000e7eb696e617b:0x15f2c800494591b7
   tags:
     - 日式
@@ -148,6 +169,7 @@
   ai_tags: []
 - name: 東京油組総本店 ドーチカ組
   area: 堂岛
+  recommended: false
   map_url: https://www.google.com/maps/place/%E6%9D%B1%E4%BA%AC%E6%B2%B9%E7%B5%84%E7%B7%8F%E6%9C%AC%E5%BA%97+%E3%83%89%E3%83%BC%E3%83%81%E3%82%AB%E7%B5%84/data=!4m2!3m1!1s0x6000e70014a8b6a9:0x3b0f0c6630851a1c
   tags:
     - 日式
@@ -155,6 +177,7 @@
     - 连锁店
   note: 女朋友很爱吃...我觉得一般般
 - name: Shennong Life, MAJI TREATS
+  recommended: false
   map_url: https://www.google.com/maps/place/Shennong+Life,+MAJI+TREATS/data=!4m2!3m1!1s0x6000dd8c1acff605:0x49b12ec593c43d73
   tags:
     - 台式
@@ -162,6 +185,7 @@
   ai_tags: []
 - name: Makana Coffee Roasters Tosabori Store
   area: 土佐堀
+  recommended: false
   map_url: https://www.google.com/maps/place/Makana+Coffee+Roasters+Tosabori+Store/data=!4m2!3m1!1s0x6000e7c78775cd7d:0xeffa8e63eaa56acd
   tags:
     - 咖啡/早餐
@@ -169,6 +193,7 @@
   ai_tags: []
 - name: 沸点
   area: 难波
+  recommended: false
   map_url: https://www.google.com/maps/place/%E6%B2%B8%E7%82%B9/data=!4m2!3m1!1s0x60008f82160d53e5:0xf2c34721f3dac742
   tags:
     - 台式
@@ -176,6 +201,7 @@
   ai_tags: []
 - name: Kaientai Okinawa Chimudon Namba-Sennichimae
   area: 难波/千日前
+  recommended: false
   map_url: https://www.google.com/maps/place/Kaientai+Okinawa+Chimudon+Namba-Sennichimae/data=!4m2!3m1!1s0x6000e76a3f8c5935:0xbedd184ff69230b5
   tags:
     - 自助/放题
@@ -184,35 +210,41 @@
   note: 主打冲绳主题的居酒屋
   ai_tags: []
 - name: Cheese Meat
+  recommended: false
   map_url: https://www.google.com/maps/place/Cheese+Meat/data=!4m2!3m1!1s0x6000dd0078086807:0xb12a582badcd069c
   tags:
     - 自助/放题
   note: 推荐尝试
   ai_tags: []
 - name: Morisawa Coffee
+  recommended: false
   map_url: https://www.google.com/maps/place/Morisawa+Coffee/data=!4m2!3m1!1s0x6000e1132e7fd80d:0xec471cfd9e833ff1
   tags:
     - 咖啡/早餐
   note: 请一定试试炒蛋吐司！
   ai_tags: []
 - name: Kissa Garo
+  recommended: false
   map_url: https://www.google.com/maps/place/Kissa+Garo/data=!4m2!3m1!1s0x6000e75ef0f40001:0x5d9f36b6a0af418c
   tags:
     - 咖啡/早餐
     - cash only
   ai_tags: []
 - name: Nest
+  recommended: false
   map_url: https://www.google.com/maps/place/Nest/data=!4m2!3m1!1s0x6000ddaeb3508af7:0xba343a5ab84a4414
   tags:
     - 咖啡/早餐
     - cash only
   ai_tags: []
 - name: Monzen Coffee
+  recommended: false
   map_url: https://www.google.com/maps/place/Monzen+Coffee/data=!4m2!3m1!1s0x6000dd2a102a546d:0x23693d046b345af
   tags:
     - 咖啡/早餐
   ai_tags: []
 - name: シェルブール
+  recommended: false
   map_url: https://www.google.com/maps/place/%E3%82%B7%E3%82%A7%E3%83%AB%E3%83%96%E3%83%BC%E3%83%AB/data=!4m2!3m1!1s0x6000e10c2256a5a9:0x1f8d5abef5e52965
   ai_tags:
     - 咖啡/早餐
@@ -220,6 +252,7 @@
   note: 性价比高！
   tags: []
 - name: ライオンカレー 千林店
+  recommended: false
   map_url: https://maps.app.goo.gl/b8m71hqjVsmW1Mk17
   tags:
     - 日式
