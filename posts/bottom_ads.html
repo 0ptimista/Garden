@@ -1,15 +1,7 @@
 <!-- 文章底部广告 -->
 <div class="post-bottom-ad" aria-label="广告">
   <div class="post-bottom-ad-label">广告</div>
-  <div class="post-bottom-ad-slot">
-    <ins class="adsbygoogle"
-         id="garden-bottom-ad"
-         style="display:block"
-         data-ad-client="ca-pub-9560220640659728"
-         data-ad-slot="4120411708"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-  </div>
+  <div class="post-bottom-ad-slot" id="garden-bottom-ad-slot"></div>
 </div>
 
 <style>
@@ -31,7 +23,6 @@
 .post-bottom-ad-slot {
   width: 100%;
   min-height: 250px;
-  overflow: hidden;
 }
 </style>
 
@@ -41,39 +32,48 @@
   if (host === "localhost" || host === "127.0.0.1") {
     return;
   }
-  const slot = document.getElementById("garden-bottom-ad");
-  const container = slot?.parentElement;
-  if (!slot || !container) return;
+  const container = document.getElementById("garden-bottom-ad-slot");
+  if (!container) return;
 
   let observer = null;
 
-  const pushAd = () => {
-    if (slot.dataset.adsenseRequested) return;
+  const mountAndPush = () => {
+    if (container.dataset.adsenseRequested) return;
     const width = Math.floor(container.getBoundingClientRect().width);
     if (width <= 0) return;
 
-    slot.dataset.adsenseRequested = "true";
+    container.dataset.adsenseRequested = "true";
     if (observer) {
       observer.disconnect();
       observer = null;
     }
+
+    const ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.dataset.adClient = "ca-pub-9560220640659728";
+    ins.dataset.adSlot = "4120411708";
+    ins.dataset.adFormat = "auto";
+    ins.dataset.fullWidthResponsive = "true";
+    container.appendChild(ins);
+
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch (_error) {
-      slot.dataset.adsenseRequested = "failed";
+      container.dataset.adsenseRequested = "failed";
     }
   };
 
   if ("ResizeObserver" in window) {
-    observer = new ResizeObserver(pushAd);
+    observer = new ResizeObserver(mountAndPush);
     observer.observe(container);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", pushAd);
+    document.addEventListener("DOMContentLoaded", mountAndPush);
   } else {
-    pushAd();
+    mountAndPush();
   }
-  window.addEventListener("load", pushAd, { once: true });
+  window.addEventListener("load", mountAndPush, { once: true });
 })();
 </script>
