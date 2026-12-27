@@ -14,6 +14,7 @@
 
 <style>
 .post-bottom-ad {
+  width: 100%;
   max-width: 728px;
   margin: 2.25rem auto 1.25rem;
   padding: 0 1rem;
@@ -28,6 +29,7 @@
 }
 
 .post-bottom-ad-slot {
+  width: 100%;
   min-height: 250px;
   overflow: hidden;
 }
@@ -40,12 +42,38 @@
     return;
   }
   const slot = document.getElementById("garden-bottom-ad");
-  if (!slot || slot.dataset.adsenseRequested) return;
-  slot.dataset.adsenseRequested = "true";
-  try {
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
-  } catch (_error) {
-    slot.dataset.adsenseRequested = "failed";
+  const container = slot?.parentElement;
+  if (!slot || !container) return;
+
+  let observer = null;
+
+  const pushAd = () => {
+    if (slot.dataset.adsenseRequested) return;
+    const width = Math.floor(container.getBoundingClientRect().width);
+    if (width <= 0) return;
+
+    slot.dataset.adsenseRequested = "true";
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (_error) {
+      slot.dataset.adsenseRequested = "failed";
+    }
+  };
+
+  if ("ResizeObserver" in window) {
+    observer = new ResizeObserver(pushAd);
+    observer.observe(container);
   }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", pushAd);
+  } else {
+    pushAd();
+  }
+  window.addEventListener("load", pushAd, { once: true });
 })();
 </script>
