@@ -5,21 +5,99 @@
   </div>
 </aside>
 
-<aside class="post-sponsor" aria-label="赞助广告">
-  <div class="post-sponsor-label">赞助广告</div>
-  <!--
-    Sold sponsor checklist:
-    1. Replace href, sponsor name, and description.
-    2. Keep rel="sponsored noopener" for paid outbound links.
-    3. Keep the copy short so the card stays unobtrusive.
-  -->
-  <a
-    class="post-sponsor-card"
-    href="mailto:luozxdotorg@gmail.com?subject=%E8%B5%9E%E5%8A%A9%E5%B9%BF%E5%91%8A%E4%BD%8D%E5%92%A8%E8%AF%A2"
-    aria-label="联系我：luozxdotorg@gmail.com"
-  >
-    <span class="post-sponsor-name">这个位置正在开放</span>
-    <!-- <span class="post-sponsor-copy">适合开发者工具、金融科技、效率软件或长期主义产品。</span> -->
-    <span class="post-sponsor-cta">联系我</span>
-  </a>
+<aside class="post-sidebar-ad" aria-label="广告">
+  <div class="post-sidebar-ad-meta">
+    <span>广告</span>
+    <span class="post-sidebar-ad-links">
+      <a href="/privacy">说明</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:luozxdotorg@gmail.com?subject=%E8%B5%9E%E5%8A%A9%E5%B9%BF%E5%91%8A%E4%BD%8D%E5%92%A8%E8%AF%A2" aria-label="联系赞助：luozxdotorg@gmail.com">直投联系</a>
+    </span>
+  </div>
+  <div class="post-sidebar-ad-slot">
+    <ins class="adsbygoogle"
+         id="garden-sidebar-ad"
+         style="display:block"
+         data-ad-client="ca-pub-9560220640659728"
+         data-ad-slot="6934233414"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
 </aside>
+
+<style>
+.post-sidebar-ad {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .post-sidebar-ad {
+    display: block;
+    position: sticky;
+    top: 5.5rem;
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--garden-border);
+  }
+
+  .post-sidebar-ad-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+    font-size: 0.72rem;
+    color: var(--garden-muted);
+    opacity: 0.85;
+  }
+
+  .post-sidebar-ad-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .post-sidebar-ad-links a {
+    color: var(--garden-muted);
+    text-decoration: none;
+  }
+
+  .post-sidebar-ad-links a:hover {
+    color: var(--garden-link);
+    text-decoration: underline;
+  }
+
+  .post-sidebar-ad-slot {
+    min-height: 250px;
+    overflow: hidden;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1") {
+    return;
+  }
+  const desktopQuery = window.matchMedia("(min-width: 992px)");
+  const slot = document.getElementById("garden-sidebar-ad");
+  if (!slot) return;
+
+  const pushAd = () => {
+    if (!desktopQuery.matches || slot.dataset.adsenseRequested) return;
+    slot.dataset.adsenseRequested = "true";
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (_error) {
+      slot.dataset.adsenseRequested = "failed";
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", pushAd);
+  } else {
+    pushAd();
+  }
+  desktopQuery.addEventListener("change", pushAd);
+})();
+</script>

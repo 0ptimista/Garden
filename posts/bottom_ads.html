@@ -1,10 +1,51 @@
 <!-- 文章底部广告 -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-9560220640659728"
-     data-ad-slot="4120411708"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
+<div class="post-bottom-ad" aria-label="广告">
+  <div class="post-bottom-ad-label">广告</div>
+  <div class="post-bottom-ad-slot">
+    <ins class="adsbygoogle"
+         id="garden-bottom-ad"
+         style="display:block"
+         data-ad-client="ca-pub-9560220640659728"
+         data-ad-slot="4120411708"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
+</div>
+
+<style>
+.post-bottom-ad {
+  max-width: 728px;
+  margin: 2.25rem auto 1.25rem;
+  padding: 0 1rem;
+}
+
+.post-bottom-ad-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--garden-muted);
+  opacity: 0.75;
+  text-align: center;
+}
+
+.post-bottom-ad-slot {
+  min-height: 250px;
+  overflow: hidden;
+}
+</style>
+
 <script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
+(() => {
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1") {
+    return;
+  }
+  const slot = document.getElementById("garden-bottom-ad");
+  if (!slot || slot.dataset.adsenseRequested) return;
+  slot.dataset.adsenseRequested = "true";
+  try {
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  } catch (_error) {
+    slot.dataset.adsenseRequested = "failed";
+  }
+})();
 </script>
