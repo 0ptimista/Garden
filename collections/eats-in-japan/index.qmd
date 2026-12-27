@@ -1,6 +1,6 @@
 ---
 title: 日本去过的餐厅
-description: "个人吃过并顺手记录的餐厅清单，保留了 cash only、自助/放题、菜系等筛选标签，点击店名可直达 Google Maps。"
+description: うまい...かな？
 page-layout: full
 toc: false
 author: ""
@@ -14,9 +14,12 @@ draft: false
 ---
 
 ::: {.eats-intro}
-这里收集我自己去过的餐厅（目前主要在大阪），补上了 Google Maps 分享列表里看不到的标签（例如 `cash only`、`自助/放题` 等）。支持**多标签组合筛选**、**点击卡片标签直筛**，筛选条件会同步到 URL 方便直接分享。
+这里收集我自己去过的餐厅（目前主要在大阪）。印象特别深刻，味道不错的我会标记为推荐。
 
-[在 Google Maps 中打开原列表 ↗](https://maps.app.goo.gl/fkLvNMEsA5vxEDWJ6){.eats-maps-btn target="_blank" rel="noopener noreferrer"}
+没有备注或属性的餐厅，可能是不太对自己的口味但是朋友们都很喜欢的，或者时间久不太记得了。为了方便过滤，还是会让AI根据地图内容稍微打一下属性标签。
+
+没有推文和IG链接的餐厅，那一定是因为...太懒惰了！
+
 :::
 
 :::{#eats-list}
