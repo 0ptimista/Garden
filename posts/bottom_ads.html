@@ -6,6 +6,7 @@
 
 <style>
 .post-bottom-ad {
+  display: block;
   width: 100%;
   max-width: 728px;
   margin: 2.25rem auto 1.25rem;
@@ -21,7 +22,9 @@
 }
 
 .post-bottom-ad-slot {
+  display: block;
   width: 100%;
+  min-width: 250px;
   min-height: 250px;
 }
 </style>
@@ -37,10 +40,17 @@
 
   let observer = null;
 
+  const isVisible = (el) => {
+    const style = window.getComputedStyle(el);
+    return style.display !== "none" && style.visibility !== "hidden" && el.getClientRects().length > 0;
+  };
+
   const mountAndPush = () => {
     if (container.dataset.adsenseRequested) return;
-    const width = Math.floor(container.getBoundingClientRect().width);
-    if (width <= 0) return;
+    if (!isVisible(container)) return;
+
+    const rawWidth = Math.floor(container.getBoundingClientRect().width);
+    if (rawWidth <= 0) return;
 
     container.dataset.adsenseRequested = "true";
     if (observer) {
@@ -51,17 +61,20 @@
     const ins = document.createElement("ins");
     ins.className = "adsbygoogle";
     ins.style.display = "block";
+    ins.style.width = `${Math.min(rawWidth, 728)}px`;
     ins.dataset.adClient = "ca-pub-9560220640659728";
     ins.dataset.adSlot = "4120411708";
     ins.dataset.adFormat = "auto";
     ins.dataset.fullWidthResponsive = "true";
     container.appendChild(ins);
 
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (_error) {
-      container.dataset.adsenseRequested = "failed";
-    }
+    window.requestAnimationFrame(() => {
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (_error) {
+        container.dataset.adsenseRequested = "failed";
+      }
+    });
   };
 
   if ("ResizeObserver" in window) {
