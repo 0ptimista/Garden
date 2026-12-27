@@ -1,7 +1,7 @@
 <!-- 文章底部广告 -->
 <div class="post-bottom-ad" aria-label="广告">
-  <div class="post-bottom-ad-label">广告</div>
   <div class="post-bottom-ad-slot" id="garden-bottom-ad-slot"></div>
+  <div class="post-bottom-ad-label">广告</div>
 </div>
 
 <style>
@@ -14,7 +14,7 @@
 }
 
 .post-bottom-ad-label {
-  margin-bottom: 0.4rem;
+  margin-top: 0.4rem;
   font-size: 0.72rem;
   color: var(--garden-muted);
   opacity: 0.75;
@@ -61,7 +61,6 @@
     const ins = document.createElement("ins");
     ins.className = "adsbygoogle";
     ins.style.display = "block";
-    ins.style.width = `${Math.min(rawWidth, 728)}px`;
     ins.dataset.adClient = "ca-pub-9560220640659728";
     ins.dataset.adSlot = "4120411708";
     ins.dataset.adFormat = "auto";
