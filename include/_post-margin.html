@@ -7,7 +7,7 @@
 
 <aside class="post-sidebar-ad" aria-label="广告">
   <div class="post-sidebar-ad-slot" id="garden-sidebar-ad-slot"></div>
-  <div class="post-sidebar-ad-meta">
+  <div class="post-sidebar-ad-meta" id="garden-sidebar-ad-meta" hidden>
     <span>广告</span>
     <span class="post-sidebar-ad-links">
       <a href="/privacy">说明</a>
@@ -43,6 +43,10 @@
     opacity: 0.85;
   }
 
+  .post-sidebar-ad-meta[hidden] {
+    display: none;
+  }
+
   .post-sidebar-ad-links {
     display: inline-flex;
     align-items: center;
@@ -63,7 +67,6 @@
     display: block;
     width: 100%;
     min-width: 160px;
-    min-height: 180px;
     text-align: center;
   }
 }
@@ -75,11 +78,13 @@
   if (host === "localhost" || host === "127.0.0.1") {
     return;
   }
+
   const desktopQuery = window.matchMedia("(min-width: 992px)");
   const container = document.getElementById("garden-sidebar-ad-slot");
+  const meta = document.getElementById("garden-sidebar-ad-meta");
   if (!container) return;
 
-  let observer = null;
+  let resizeObserver = null;
 
   const isVisible = (el) => {
     const style = window.getComputedStyle(el);
@@ -94,15 +99,13 @@
     if (rawWidth < 160) return;
 
     container.dataset.adsenseRequested = "true";
-    if (observer) {
-      observer.disconnect();
-      observer = null;
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+      resizeObserver = null;
     }
 
-    // Use explicit fixed pixel dimensions fitting inside the 128px–192px Quarto
-    // margin sidebar so AdSense behaves like a compact static box (no tall ads,
-    // no scrollbars, and never availableWidth=0).
-    const adWidth = rawWidth >= 250 ? 250 : rawWidth >= 200 ? 200 : 180;
+    // Prefer 300x250 (highest fill rate / eCPM), falling back gracefully for narrower columns.
+    const adWidth = rawWidth >= 300 ? 300 : rawWidth >= 250 ? 250 : rawWidth >= 200 ? 200 : 180;
     const adHeight = adWidth >= 250 ? 250 : adWidth >= 200 ? 200 : 150;
 
     const ins = document.createElement("ins");
@@ -114,22 +117,32 @@
     ins.dataset.adSlot = "6934233414";
     container.appendChild(ins);
 
+    // Reveal "广告 / 说明 · 直投联系" only after an ad actually fills.
+    const statusObserver = new MutationObserver(() => {
+      const status = ins.getAttribute("data-ad-status");
+      if (!status) return;
+      if (meta) meta.hidden = status !== "filled";
+      statusObserver.disconnect();
+    });
+    statusObserver.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+
     window.requestAnimationFrame(() => {
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch (_error) {
         container.dataset.adsenseRequested = "failed";
+        statusObserver.disconnect();
       }
     });
   };
 
   if ("ResizeObserver" in window) {
-    observer = new ResizeObserver(mountAndPush);
-    observer.observe(container);
+    resizeObserver = new ResizeObserver(mountAndPush);
+    resizeObserver.observe(container);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountAndPush);
+    document.addEventListener("DOMContentLoaded", mountAndPush, { once: true });
   } else {
     mountAndPush();
   }

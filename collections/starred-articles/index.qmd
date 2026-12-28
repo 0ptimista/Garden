@@ -1,8 +1,8 @@
 ---
 title: 读到的好文章
-description: "我在其他博客、个人网站和文章里读到的好内容。它们不是时间线，也不是站内文章，而是这个花园的外部养分。"
+description: 我在其他博客、个人网站和文章里读到的好内容。
 page-layout: full
-toc: true
+toc: false
 body-class: reading-collection-page
 author: ""
 listing:
@@ -14,103 +14,463 @@ listing:
 draft: false
 ---
 
-::: {.reading-intro}
-这里收集我读到、筛过、愿意推荐给后来自己的外部文章。添加新内容时，只需要维护同目录下的 `starred-articles.yaml`：选择一个分类，把文章标题、链接、来源和一句话说明补进去。
+::: {.lib-intro}
+可以**按主题逛**，也可以切到**时间流**看看最近收藏了什么。
 :::
 
 :::{#reading-links}
 :::
 
+<style>
+.lib-intro p {
+  margin: 0 0 0.5rem;
+  font-size: 0.94rem;
+  color: var(--garden-muted);
+}
+
+.lib-controls {
+  margin: 1.35rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.lib-top-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.lib-search-input {
+  flex: 1 1 220px;
+  max-width: 340px;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 0.4rem;
+  background: var(--garden-surface-raised);
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+.lib-view-switch {
+  display: inline-flex;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background: var(--garden-surface-raised);
+}
+
+.lib-view-btn {
+  padding: 0.34rem 0.72rem;
+  border: 0;
+  background: transparent;
+  color: var(--garden-muted);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lib-view-btn + .lib-view-btn {
+  border-left: 1px solid var(--garden-border);
+}
+
+.lib-view-btn.is-active {
+  background: var(--garden-link);
+  color: #fff;
+}
+
+.lib-count {
+  font-size: 0.86rem;
+  color: var(--garden-muted);
+}
+
+.lib-reset-btn {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--garden-link);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lib-reset-btn:hover {
+  border-color: var(--garden-link);
+}
+
+.lib-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.lib-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.68rem;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 999px;
+  background: var(--garden-surface-raised);
+  color: inherit;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.lib-chip:hover {
+  border-color: var(--garden-link);
+}
+
+.lib-chip.is-active {
+  background: var(--garden-link);
+  border-color: var(--garden-link);
+  color: #fff;
+}
+
+.lib-chip-count {
+  font-size: 0.74rem;
+  opacity: 0.75;
+}
+
+.lib-section {
+  margin-bottom: 2.25rem;
+}
+
+.lib-section[hidden] {
+  display: none;
+}
+
+.lib-section-header {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--garden-border-strong);
+}
+
+#lib-root .lib-section-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.lib-section-count {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--garden-muted);
+}
+
+#lib-root .lib-section-desc {
+  margin: 0.25rem 0 0;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--garden-muted);
+  text-align: left;
+}
+
+.lib-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lib-item {
+  padding: 0.72rem 0.15rem;
+  border-bottom: 1px solid var(--garden-border);
+}
+
+.lib-item[hidden] {
+  display: none;
+}
+
+.lib-item:last-child {
+  border-bottom: 0;
+}
+
+.lib-item-timeline {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: baseline;
+}
+
+.lib-timeline-date {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--garden-muted);
+  white-space: nowrap;
+}
+
+.lib-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  min-width: 0;
+}
+
+.lib-item-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.26rem;
+  font-size: 0.98rem;
+  font-weight: 550;
+  line-height: 1.42;
+  text-decoration: none;
+}
+
+.lib-item-title:hover {
+  text-decoration: underline;
+}
+
+.lib-ext-arrow {
+  font-size: 0.76em;
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
+.lib-item-title:hover .lib-ext-arrow {
+  opacity: 0.85;
+}
+
+.lib-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  color: var(--garden-muted);
+}
+
+.lib-item-date {
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-cat-pill {
+  padding: 0.08rem 0.45rem;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--garden-muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.lib-cat-pill:hover {
+  border-color: var(--garden-link);
+  color: var(--garden-link);
+}
+
+.lib-rel-tag {
+  font-size: 0.76rem;
+  color: var(--garden-muted);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.lib-rel-tag:hover {
+  color: var(--garden-link);
+  text-decoration: underline;
+}
+
+#lib-root .lib-item-comment {
+  margin: 0.15rem 0 0;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--garden-muted);
+  text-align: left;
+  opacity: 0.9;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#lib-root .lib-empty,
+#lib-root .lib-empty-note {
+  margin: 1.5rem 0;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--garden-muted);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .lib-filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    scrollbar-width: none;
+  }
+
+  .lib-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lib-item-timeline {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+</style>
+
 <script>
 (() => {
-  const desktopQuery = window.matchMedia("(min-width: 992px)");
-  const readingTocs = () => [...document.querySelectorAll(".reading-toc")];
+  const initLibrary = () => {
+    const root = document.getElementById("lib-root");
+    if (!root) return;
 
-  const updateReadingTocMetrics = () => {
-    const sidebar = document.getElementById("quarto-margin-sidebar");
-    const toc = sidebar?.querySelector(".reading-toc");
+    const searchInput = document.getElementById("lib-search");
+    const countEl = document.getElementById("lib-count");
+    const resetBtn = document.getElementById("lib-reset");
+    const emptyEl = document.getElementById("lib-empty");
+    const groupedWrap = document.getElementById("lib-grouped");
+    const timelineWrap = document.getElementById("lib-timeline");
+    const viewBtns = [...root.querySelectorAll(".lib-view-btn")];
+    const chips = [...root.querySelectorAll(".lib-chip")];
+    const catPills = [...root.querySelectorAll(".lib-cat-pill")];
+    const sections = [...groupedWrap.querySelectorAll(".lib-section")];
+    const groupedItems = [...groupedWrap.querySelectorAll(".lib-item")];
+    const timelineItems = [...timelineWrap.querySelectorAll(".lib-item")];
+    const totalCount = groupedItems.length;
 
-    if (!toc || !sidebar || !desktopQuery.matches || toc.parentElement !== sidebar) {
-      document.documentElement.style.removeProperty("--reading-toc-left");
-      document.documentElement.style.removeProperty("--reading-toc-width");
-      return;
-    }
+    let activeCat = "__all__";
+    let activeView = "grouped";
 
-    const rect = sidebar.getBoundingClientRect();
-    document.documentElement.style.setProperty("--reading-toc-left", `${rect.left}px`);
-    document.documentElement.style.setProperty("--reading-toc-width", `${rect.width}px`);
-  };
-
-  const moveReadingToc = () => {
-    const listing = document.getElementById("listing-reading-links");
-    const sidebar = document.getElementById("quarto-margin-sidebar");
-    const toc = sidebar?.querySelector(".reading-toc") ||
-      listing?.querySelector(".reading-toc") ||
-      readingTocs()[0];
-
-    if (!toc || !listing || !sidebar) {
-      return;
-    }
-
-    if (desktopQuery.matches) {
-      if (toc.parentElement !== sidebar) {
-        sidebar.prepend(toc);
+    // Restore from URL query params or legacy hash (#investing)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("view") === "timeline") activeView = "timeline";
+    if (params.get("cat")) activeCat = params.get("cat");
+    if (params.get("q") && searchInput) searchInput.value = params.get("q");
+    if (!params.get("cat") && window.location.hash) {
+      const hashCat = window.location.hash.slice(1);
+      if (sections.some((s) => s.dataset.cat === hashCat)) {
+        activeCat = hashCat;
       }
-      updateReadingTocMetrics();
-      return;
     }
 
-    if (toc.parentElement !== listing) {
-      listing.prepend(toc);
-    }
-    updateReadingTocMetrics();
-  };
+    const syncUrl = (query) => {
+      const next = new URLSearchParams();
+      if (activeView === "timeline") next.set("view", "timeline");
+      if (activeCat !== "__all__") next.set("cat", activeCat);
+      if (query) next.set("q", query);
+      const qs = next.toString();
+      const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.replaceState(null, "", url);
+    };
 
-  const updateReadingTocActiveLink = () => {
-    const tocs = readingTocs();
+    const applyFilters = (updateUrl = true) => {
+      const rawQuery = (searchInput?.value || "").trim();
+      const query = rawQuery.toLowerCase();
 
-    if (!tocs.length) {
-      return;
-    }
+      groupedWrap.hidden = activeView !== "grouped";
+      timelineWrap.hidden = activeView !== "timeline";
 
-    const sections = [...document.querySelectorAll("#listing-reading-links section.level2[id]")];
-    const links = tocs.flatMap((toc) => [...toc.querySelectorAll("a.no-external")]);
-    const current = sections.reduce((active, section) => {
-      const top = section.getBoundingClientRect().top;
-      return top <= 130 ? section : active;
-    }, sections[0]);
+      viewBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.view === activeView);
+      });
 
-    links.forEach((link) => {
-      const isActive = current && link.hash === `#${current.id}`;
-      link.classList.toggle("active", Boolean(isActive));
+      chips.forEach((chip) => {
+        chip.classList.toggle("is-active", chip.dataset.cat === activeCat);
+      });
 
-      if (isActive) {
-        link.setAttribute("aria-current", "true");
+      let visible = 0;
+
+      if (activeView === "grouped") {
+        for (const section of sections) {
+          const sectionCat = section.dataset.cat;
+          const items = [...section.querySelectorAll(".lib-item")];
+          let secVisible = 0;
+
+          for (const item of items) {
+            const matchesCat = activeCat === "__all__" || item.dataset.cat === activeCat;
+            const matchesQuery = !query || (item.dataset.search || "").includes(query);
+            const show = matchesCat && matchesQuery;
+            item.hidden = !show;
+            if (show) secVisible += 1;
+          }
+
+          section.hidden = (activeCat !== "__all__" && sectionCat !== activeCat) || secVisible === 0;
+          const secCount = section.querySelector("[data-section-count]");
+          if (secCount) secCount.textContent = String(secVisible);
+          visible += secVisible;
+        }
       } else {
-        link.removeAttribute("aria-current");
+        for (const item of timelineItems) {
+          const matchesCat = activeCat === "__all__" || item.dataset.cat === activeCat;
+          const matchesQuery = !query || (item.dataset.search || "").includes(query);
+          const show = matchesCat && matchesQuery;
+          item.hidden = !show;
+          if (show) visible += 1;
+        }
       }
-    });
-  };
 
-  const refreshReadingToc = () => {
-    moveReadingToc();
-    updateReadingTocActiveLink();
+      if (countEl) {
+        countEl.textContent = visible === totalCount
+          ? `共 ${totalCount} 篇`
+          : `显示 ${visible} / ${totalCount} 篇`;
+      }
+
+      if (resetBtn) {
+        resetBtn.hidden = activeCat === "__all__" && !rawQuery;
+      }
+
+      if (emptyEl) {
+        emptyEl.hidden = visible !== 0;
+      }
+
+      if (updateUrl) {
+        syncUrl(rawQuery);
+      }
+    };
+
+    viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeView = btn.dataset.view;
+        applyFilters(true);
+      });
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const cat = chip.dataset.cat;
+        activeCat = (cat === activeCat && cat !== "__all__") ? "__all__" : cat;
+        applyFilters(true);
+      });
+    });
+
+    catPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeCat = pill.dataset.cat;
+        applyFilters(true);
+      });
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      activeCat = "__all__";
+      if (searchInput) searchInput.value = "";
+      applyFilters(true);
+    });
+
+    searchInput?.addEventListener("input", () => applyFilters(true));
+
+    applyFilters(false);
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", refreshReadingToc);
+    document.addEventListener("DOMContentLoaded", initLibrary);
   } else {
-    refreshReadingToc();
+    initLibrary();
   }
-
-  window.addEventListener("resize", () => {
-    window.requestAnimationFrame(refreshReadingToc);
-  }, { passive: true });
-
-  window.addEventListener("scroll", () => {
-    window.requestAnimationFrame(updateReadingTocActiveLink);
-  }, { passive: true });
-
-  window.addEventListener("hashchange", updateReadingTocActiveLink);
 })();
 </script>

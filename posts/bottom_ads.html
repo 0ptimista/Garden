@@ -1,7 +1,7 @@
 <!-- 文章底部广告 -->
 <div class="post-bottom-ad" aria-label="广告">
   <div class="post-bottom-ad-slot" id="garden-bottom-ad-slot"></div>
-  <div class="post-bottom-ad-label">广告</div>
+  <div class="post-bottom-ad-label" id="garden-bottom-ad-label" hidden>广告</div>
 </div>
 
 <style>
@@ -21,11 +21,14 @@
   text-align: center;
 }
 
+.post-bottom-ad-label[hidden] {
+  display: none;
+}
+
 .post-bottom-ad-slot {
   display: block;
   width: 100%;
   min-width: 250px;
-  min-height: 250px;
 }
 </style>
 
@@ -35,10 +38,12 @@
   if (host === "localhost" || host === "127.0.0.1") {
     return;
   }
+
   const container = document.getElementById("garden-bottom-ad-slot");
+  const label = document.getElementById("garden-bottom-ad-label");
   if (!container) return;
 
-  let observer = null;
+  let resizeObserver = null;
 
   const isVisible = (el) => {
     const style = window.getComputedStyle(el);
@@ -53,9 +58,9 @@
     if (rawWidth <= 0) return;
 
     container.dataset.adsenseRequested = "true";
-    if (observer) {
-      observer.disconnect();
-      observer = null;
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+      resizeObserver = null;
     }
 
     const ins = document.createElement("ins");
@@ -67,25 +72,126 @@
     ins.dataset.fullWidthResponsive = "true";
     container.appendChild(ins);
 
+    // Reveal "广告" label only after an ad actually fills.
+    const statusObserver = new MutationObserver(() => {
+      const status = ins.getAttribute("data-ad-status");
+      if (!status) return;
+      if (label) label.hidden = status !== "filled";
+      statusObserver.disconnect();
+    });
+    statusObserver.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+
     window.requestAnimationFrame(() => {
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       } catch (_error) {
         container.dataset.adsenseRequested = "failed";
+        statusObserver.disconnect();
       }
     });
   };
 
   if ("ResizeObserver" in window) {
-    observer = new ResizeObserver(mountAndPush);
-    observer.observe(container);
+    resizeObserver = new ResizeObserver(mountAndPush);
+    resizeObserver.observe(container);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountAndPush);
+    document.addEventListener("DOMContentLoaded", mountAndPush, { once: true });
   } else {
     mountAndPush();
   }
   window.addEventListener("load", mountAndPush, { once: true });
+})();
+</script>
+
+<script>
+(() => {
+  const footnotesSection = document.querySelector("main.content section#footnotes");
+  if (!footnotesSection) return;
+
+  const items = [...footnotesSection.querySelectorAll('ol > li[id^="fn"]')];
+  if (!items.length) return;
+
+  const wideQuery = window.matchMedia("(min-width: 1200px)");
+  let rafId = null;
+
+  const renderSidenotes = () => {
+    rafId = null;
+    const content = document.querySelector("#quarto-content.page-columns");
+    const col = document.getElementById("garden-post-sidenotes");
+
+    if (!content || !col || !wideQuery.matches) {
+      document.body.classList.remove("has-sidenotes");
+      if (col) col.textContent = "";
+      return;
+    }
+
+    if (col.parentElement !== content) {
+      content.appendChild(col);
+    }
+
+    document.body.classList.add("has-sidenotes");
+
+    const colTop = col.getBoundingClientRect().top + window.scrollY;
+    let lastBottom = 0;
+
+    items.forEach((li, index) => {
+      const num = li.id.replace("fn", "") || String(index + 1);
+      const ref = document.getElementById(`fnref${num}`);
+      if (!ref) return;
+
+      const note = document.createElement("div");
+      note.className = "garden-sidenote";
+
+      const clone = li.cloneNode(true);
+      clone.querySelectorAll("a.footnote-back").forEach((a) => a.remove());
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "garden-sidenote-num";
+      numSpan.textContent = num;
+
+      const firstP = clone.querySelector("p");
+      if (firstP) {
+        firstP.prepend(numSpan);
+        while (clone.firstElementChild) {
+          note.appendChild(clone.firstElementChild);
+        }
+      } else {
+        note.appendChild(numSpan);
+        note.insertAdjacentHTML("beforeend", clone.innerHTML);
+      }
+
+      const refTop = ref.getBoundingClientRect().top + window.scrollY - colTop;
+      const targetTop = Math.max(0, refTop, lastBottom);
+      note.style.top = `${targetTop}px`;
+      col.appendChild(note);
+
+      lastBottom = targetTop + note.offsetHeight + 14;
+    });
+  };
+
+  const clearAndRender = () => {
+    const col = document.getElementById("garden-post-sidenotes");
+    if (col) col.textContent = "";
+    renderSidenotes();
+  };
+
+  const schedule = () => {
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(clearAndRender);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", clearAndRender, { once: true });
+  } else {
+    clearAndRender();
+  }
+  window.addEventListener("load", clearAndRender, { once: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(clearAndRender);
+  }
+  wideQuery.addEventListener("change", clearAndRender);
 })();
 </script>

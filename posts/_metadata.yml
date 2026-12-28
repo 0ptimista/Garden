@@ -1,5 +1,7 @@
 format:
   html:
+    template: _templates/template.html
+    css: ../assets/css/post-layout.css
     include-after-body: bottom_ads.html
 margin-footer: ../include/_post-margin.html
 page-navigation: true

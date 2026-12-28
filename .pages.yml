@@ -208,3 +208,67 @@ content:
         label: X 推文链接
         type: string
         description: 关联的 X 推文地址（可选）
+
+  - name: library
+    label: 读到的好文章 (library)
+    type: file
+    path: collections/starred-articles/starred-articles.yaml
+    format: yaml
+    list: true
+    fields:
+      - name: category
+        label: 主题名称
+        type: string
+        required: true
+      - name: slug
+        label: 锚点标识
+        type: string
+        required: true
+        description: 英文 kebab-case，用于 URL 参数与首页锚点（如 investing / ai-tools）
+      - name: description
+        label: 主题说明
+        type: string
+      - name: posts
+        label: 文章列表
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title} ({added})"
+        fields:
+          - name: title
+            label: 标题
+            type: string
+            required: true
+          - name: href
+            label: 链接
+            type: string
+            required: true
+          - name: site
+            label: 来源网站
+            type: string
+          - name: author
+            label: 作者
+            type: string
+          - name: added
+            label: 收藏日期
+            type: date
+            options:
+              format: "yyyy-MM-dd"
+          - name: comment
+            label: 随手笔记
+            type: string
+            description: 一句话摘录或为什么值得留下来（可选）
+          - name: related
+            label: 关联站内标签
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: guide, label: "guide — 指南" }
+                - { value: money, label: "money — 钱" }
+                - { value: mypick, label: "mypick — 正在使用" }
+                - { value: paied, label: "paied — 付费" }
+                - { value: tome-of-xp, label: "tome-of-xp — 实践经验" }
+                - { value: tools, label: "tools — 工具" }
+                - { value: worklog, label: "worklog — 工作内容" }

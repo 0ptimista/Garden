@@ -49,7 +49,7 @@ format:
 ::: {.home-hero}
 <h1 class="home-title"><span>Luozx</span><span class="home-title-rest">的数字花园</span></h1>
 
-这个名字来自我对「[数字花园](https://maggieappleton.com/garden-history/)」的理解：一个完全由自己掌控的网络空间，像花园一样随意生长，也用心养护。它对互联网上的任何人开放，但不必跟着平台算法的节奏更新。
+这个名字来自我对「[数字花园](https://maggieappleton.com/garden-history/)」的理解：一个完全由自己掌控的网络空间，像花园一样随意生长，对互联网上的任何人开放。
 :::
 
 ::: {.home-margin-nav}
@@ -71,7 +71,7 @@ format:
 ```
 
 - [关于我](/pages/about.qmd)
-- [清单与收藏](/collections/)
+- [我的收藏](/collections/)
 - [按时间顺序浏览](/time-machine.qmd)
 
 ```{=html}
