@@ -63,6 +63,26 @@ function parseFrontMatter(frontMatter) {
     }
 
     const [, key, rawValue] = match;
+    if (key === "categories") {
+      const trimmedCats = rawValue.trim();
+      if (trimmedCats.startsWith("[") && trimmedCats.endsWith("]")) {
+        metadata.categories = trimmedCats
+          .slice(1, -1)
+          .split(",")
+          .map((c) => unquote(c))
+          .filter(Boolean);
+      } else {
+        const list = [];
+        while (i + 1 < lines.length && /^\s*-\s+/.test(lines[i + 1])) {
+          i += 1;
+          const item = unquote(lines[i].replace(/^\s*-\s+/, ""));
+          if (item) list.push(item);
+        }
+        metadata.categories = list;
+      }
+      continue;
+    }
+
     if (!scalarKeys.has(key)) {
       continue;
     }
@@ -134,6 +154,7 @@ for (const file of files) {
     title: metadata.title || path.basename(file, ".qmd"),
     description: metadata.description || "",
     date: metadata.date || "",
+    categories: Array.isArray(metadata.categories) ? metadata.categories : [],
     url,
     aliases: aliasesFor(url),
     sourcePath: file.replaceAll(path.sep, "/"),

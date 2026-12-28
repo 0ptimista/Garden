@@ -24,12 +24,6 @@ listing:
   categories: false
   sort-ui: false
   filter-ui: false
-- id: reading-picks
-  contents: collections/starred-articles/starred-articles.yaml
-  template: collections/starred-articles/starred-home.ejs
-  feed: false
-  sort-ui: false
-  filter-ui: false
 - id: recommended-posts
   contents: collections/recommended-posts/recommended-posts.yaml
   template: collections/recommended-posts/home-recommended.ejs
@@ -50,6 +44,10 @@ format:
 <h1 class="home-title"><span>Luozx</span><span class="home-title-rest">的数字花园</span></h1>
 
 这个名字来自我对「[数字花园](https://maggieappleton.com/garden-history/)」的理解：一个完全由自己掌控的网络空间，像花园一样随意生长，对互联网上的任何人开放。
+
+有时候内容会被<strong>标签</strong>标记——标签是分类的好工具，但会谨慎使用：想不到关联之前，就不打。已有的标签和它们的意思，你可以在<a href="/pages/categories-and-tags.qmd">这里</a>找到。
+
+一些技术细节：网站是用[Quarto](https://quarto.org/)做的——当时工作上要写带数据图表的报告，它正好合适，就顺手给自己也用了。浅色配色取自我很喜欢的博客 <a href="https://entropicthoughts.com/index">Entropic Thoughts</a>，第一次看到就觉得读着很舒服。另外因为认同 yihong 的<a href="https://github.com/yihong0618/gitblog/issues/177#issue-682267456">观点</a>，所以该网站是托管在 GitHub 上的。
 :::
 
 ::: {.home-margin-nav}
@@ -91,6 +89,52 @@ format:
 :::
 
 <style>
+.home-category {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.home-category > section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.home-category-entry {
+  margin-top: auto !important;
+  min-height: 3.1em;
+  padding-top: 0.6rem;
+}
+
+.home-hero > p {
+  max-width: 100% !important;
+  margin-bottom: 0.9rem;
+}
+
+.home-hero > p:last-child {
+  margin-bottom: 0;
+}
+
+.home-feed-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.home-more-link {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--garden-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-more-link:hover {
+  color: var(--garden-link);
+}
+
 .home-nav-divider {
   height: 1px;
   background: var(--garden-border);
@@ -170,32 +214,16 @@ format:
 :::
 
 ::: {.home-feed-pane}
-## 最近更新
+```{=html}
+<div class="home-feed-heading">
+  <h2>最近更新</h2>
+  <a class="home-more-link no-external" href="/time-machine.qmd">查看更多 →</a>
+</div>
+```
 
 :::{#recent-posts}
 :::
-
-::: {.home-continue}
-[查看更多](/time-machine.qmd){.no-external}
 :::
-:::
-::::
-
-:::: {.home-about-grid}
-
-::: {.home-about-card}
-## 花园内
-
-有时候内容会被**标签**标记——标签是分类的好工具，但会谨慎使用：想不到关联之前，就不打。已有的标签和它们的意思，你可以在[这里](/pages/categories-and-tags.qmd)找到。
-
-:::
-
-::: {.home-about-card}
-## 花园的一些技术细节
-
-用 [Quarto](https://quarto.org/) 做的——当时工作上要写带数据图表的报告，它正好合适，就顺手给自己也用了。浅色配色取自我很喜欢的博客 [Entropic Thoughts](https://entropicthoughts.com/index)，第一次看到就觉得读着很舒服；因为也认同yihong的 [观点](https://github.com/yihong0618/gitblog/issues/177#issue-682267456) ，也托管在Github上。
-:::
-
 ::::
 
 <script>
@@ -276,7 +304,7 @@ format:
 
 花园指南类文章，用来说明站点设计和浏览方式。
 
-<div class="home-category-entry">→ [分类标签及其含义](pages/categories-and-tags.qmd){.no-external}</div>
+<div class="home-category-entry">最近一篇：[分类标签及其含义](pages/categories-and-tags.qmd){.no-external}</div>
 :::
 
 ::: {.home-category}
@@ -286,7 +314,7 @@ format:
 
 个人实践后的经验记录，偏向做过之后的复盘和心得。
 
-<div class="home-category-entry">→ [你是如何整理你的文件的？](posts/how-do-you-manage-your-files.qmd){.no-external}</div>
+<div class="home-category-entry" data-category-latest="tome-of-xp">最近一篇：[2026年，gap但值得的一年](posts/2026-gap-year-in-japan.qmd){.no-external}</div>
 :::
 
 ::: {.home-category}
@@ -296,7 +324,7 @@ format:
 
 把文章中提到的对象视为一种工具，关注它能解决什么问题。
 
-<div class="home-category-entry">→ [如果你也在寻找macOS上的远程工具，可以试试它。](posts/royal-tsx.qmd){.no-external}</div>
+<div class="home-category-entry" data-category-latest="tools">最近一篇：[用记账工具回答：我现在有多少钱](posts/how-i-use-percento/index.qmd){.no-external}</div>
 :::
 
 ::: {.home-category}
@@ -306,7 +334,7 @@ format:
 
 经过自己对比和筛选后留下的选择，通常会和 tools 一起出现。
 
-<div class="home-category-entry">→ [Follow: The App](posts/follow-the-app/follow-the-app.qmd){.no-external}</div>
+<div class="home-category-entry" data-category-latest="mypick">最近一篇：[Komari: 个人轻量VPS监控面板](posts/komari-vps-monitoring.qmd){.no-external}</div>
 :::
 
 ::: {.home-category}
@@ -316,7 +344,7 @@ format:
 
 和钱、个人投资、资产配置、现金流和风险有关的内容。
 
-<div class="home-category-entry">→ [请认真对待自己的钱](posts/take-money-seriously/index.qmd){.no-external}</div>
+<div class="home-category-entry" data-category-latest="money">最近一篇：[请认真对待自己的钱](posts/take-money-seriously/index.qmd){.no-external}</div>
 :::
 
 ::: {.home-category}
@@ -326,19 +354,34 @@ format:
 
 工作中的思考、问题定位、工程实践和解决办法。
 
-<div class="home-category-entry">→ [故障事件回顾中的几个重要时间节点](posts/key-timestamps-in-incident-review.qmd){.no-external}</div>
+<div class="home-category-entry" data-category-latest="worklog">最近一篇：[引用：关于AWS DynamoDB中断分析](posts/quote-aws-dynamodb-outage-stpa.qmd){.no-external}</div>
 :::
 ::::
 
-## 喜欢的内容
+<script>
+(() => {
+  const entries = [...document.querySelectorAll(".home-category-entry[data-category-latest]")];
+  if (!entries.length) return;
 
-::: {.home-section-note}
-这里放我在别人的博客、网站和文章里读到、觉得好的东西，按主题分了组。它们是这个花园的外部养分，也方便我以后顺着自己的文章找回来。
-:::
+  fetch("/assets/data/content-index.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      const items = Array.isArray(data?.items) ? data.items : [];
+      if (!items.length) return;
 
-:::{#reading-picks}
-:::
+      for (const el of entries) {
+        const cat = el.dataset.categoryLatest;
+        const latest = items.find((item) => Array.isArray(item.categories) && item.categories.includes(cat));
+        if (!latest) continue;
 
-::: {.home-continue}
-[查看全部](collections/starred-articles/index.qmd){.no-external}
-:::
+        const a = document.createElement("a");
+        a.className = "no-external";
+        a.href = latest.url;
+        a.textContent = latest.title;
+        el.textContent = "最近一篇：";
+        el.appendChild(a);
+      }
+    })
+    .catch(() => {});
+})();
+</script>
