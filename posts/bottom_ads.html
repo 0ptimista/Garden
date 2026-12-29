@@ -1,5 +1,5 @@
 <!-- 文章底部广告 -->
-<div class="post-bottom-ad" aria-label="广告">
+<div class="post-bottom-ad" id="garden-post-bottom-ad" aria-label="广告">
   <div class="post-bottom-ad-slot" id="garden-bottom-ad-slot"></div>
   <div class="post-bottom-ad-label" id="garden-bottom-ad-label" hidden>广告</div>
 </div>
@@ -9,8 +9,7 @@
   display: block;
   width: 100%;
   max-width: 728px;
-  margin: 2.25rem auto 1.25rem;
-  padding: 0 1rem;
+  margin: 1.75rem auto 1.25rem;
 }
 
 .post-bottom-ad-label {
@@ -39,9 +38,23 @@
     return;
   }
 
+  const wrapper = document.getElementById("garden-post-bottom-ad");
   const container = document.getElementById("garden-bottom-ad-slot");
   const label = document.getElementById("garden-bottom-ad-label");
-  if (!container) return;
+  if (!wrapper || !container) return;
+
+  // Move the bottom ad inside <main class="content"> right before #quarto-appendix
+  // (just below "继续阅读") for better viewability and cleaner column alignment.
+  const mountWrapper = () => {
+    const main = document.querySelector("main.content");
+    if (!main || wrapper.parentElement === main) return;
+    const appendix = main.querySelector("#quarto-appendix");
+    if (appendix) {
+      appendix.before(wrapper);
+    } else {
+      main.appendChild(wrapper);
+    }
+  };
 
   let resizeObserver = null;
 
@@ -51,6 +64,7 @@
   };
 
   const mountAndPush = () => {
+    mountWrapper();
     if (container.dataset.adsenseRequested) return;
     if (!isVisible(container)) return;
 
@@ -68,7 +82,7 @@
     ins.style.display = "block";
     ins.dataset.adClient = "ca-pub-9560220640659728";
     ins.dataset.adSlot = "4120411708";
-    ins.dataset.adFormat = "auto";
+    ins.dataset.adFormat = "horizontal";
     ins.dataset.fullWidthResponsive = "true";
     container.appendChild(ins);
 
