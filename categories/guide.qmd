@@ -3,10 +3,10 @@ title: guide
 description: "花园指南类文章，用来说明站点设计和浏览方式。"
 page-layout: full
 toc: false
-body-class: category-page
+author: ""
 listing:
   id: category-posts
-  contents: [../posts/**/*.qmd, ../pages/**/*.qmd]
+  contents: ../posts/**/*.qmd
   include:
     categories: guide
   sort: date desc
@@ -15,8 +15,7 @@ listing:
     - date
     - title
     - categories
-    - reading-time
-  type: table
+  template: ./archive.ejs.md
   categories: false
   sort-ui: false
   filter-ui: false

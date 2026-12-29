@@ -14,12 +14,7 @@ draft: false
 ---
 
 ::: {.eats-intro}
-这里收集我自己去过的餐厅（目前主要在大阪）。印象特别深刻，味道不错的我会标记为推荐。
-
-没有备注或属性的餐厅，可能是不太对自己的口味但是朋友们都很喜欢的，或者时间久不太记得了。为了方便过滤，还是会让AI根据地图内容稍微打一下属性标签。
-
-没有推文和IG链接的餐厅，那一定是因为...太懒惰了！
-
+这里收集我自己去过的餐厅（目前主要在大阪），印象特别深刻、味道不错的会标记为推荐。没有备注的店，可能是不太对我的口味但朋友们很喜欢，或者时间久了记不清了；为了方便筛选，属性标签会请 AI 根据地图信息稍微补一下。没有推文和 IG 链接的，那一定是因为……太懒惰了！
 :::
 
 :::{#eats-list}
@@ -225,9 +220,7 @@ draft: false
 }
 
 .eats-card-title {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.28rem;
+  display: inline;
   font-weight: 650;
   font-size: 1.08rem;
   line-height: 1.3;
@@ -240,6 +233,7 @@ draft: false
 }
 
 .eats-ext-arrow {
+  margin-left: 0.28rem;
   font-size: 0.78em;
   opacity: 0.45;
   flex-shrink: 0;

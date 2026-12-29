@@ -126,7 +126,7 @@
       <div class="eats-card-header">
         <div class="eats-card-title-row">
           <% if (item.map_url) { %>
-            <a class="eats-card-title" href="<%= item.map_url %>" target="_blank" rel="noopener noreferrer">
+            <a class="eats-card-title no-external" href="<%= item.map_url %>" target="_blank" rel="noopener noreferrer">
               <span><%= item.name %></span><span class="eats-ext-arrow" aria-hidden="true">↗</span>
             </a>
           <% } else { %>

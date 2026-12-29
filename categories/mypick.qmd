@@ -3,10 +3,10 @@ title: mypick
 description: "经过自己对比和筛选后留下的选择，通常会和 tools 一起出现。"
 page-layout: full
 toc: false
-body-class: category-page
+author: ""
 listing:
   id: category-posts
-  contents: [../posts/**/*.qmd, ../pages/**/*.qmd]
+  contents: ../posts/**/*.qmd
   include:
     categories: mypick
   sort: date desc
@@ -15,8 +15,7 @@ listing:
     - date
     - title
     - categories
-    - reading-time
-  type: table
+  template: ./archive.ejs.md
   categories: false
   sort-ui: false
   filter-ui: false

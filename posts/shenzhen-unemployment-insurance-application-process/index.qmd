@@ -2,7 +2,7 @@
 title: "深圳失业保险金线上申请过程"
 date: "2026-01-07 13:31"
 date-modified: "2026-04-18 15:29"
-categories: ['first-time']
+categories: ['tome-of-xp']
 description: "支付宝和微信公众号都可以申请，但微信通道并不稳定，推荐支付宝"
 ---
 

@@ -1,0 +1,75 @@
+/* 非文章页（收藏 / 实验 / 标签归档 / 时间线等）统一的标题区样式。
+   文章页由 post-layout.css 负责，首页有自己的 hero。 */
+body:not(.garden-post-layout):not(.garden-home-page) #title-block-header .description {
+  color: var(--garden-muted);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.65;
+  margin: 0.5rem 0 1.25rem;
+}
+
+/* 标签归档页列表：日期 | 标题 | 可点击的标签 */
+.archive-list {
+  border-top: 1px solid var(--garden-border-strong);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-row {
+  align-items: baseline;
+  border-bottom: 1px solid var(--garden-border);
+  column-gap: 1rem;
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  padding: 0.7rem 0.1rem;
+}
+
+.archive-date {
+  color: var(--garden-muted);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+main.content a.archive-title {
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.98rem;
+  font-weight: 550;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+main.content a.archive-title:hover {
+  text-decoration: underline;
+}
+
+.archive-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  justify-content: flex-end;
+}
+
+.archive-tag {
+  color: var(--garden-muted);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.archive-tag:hover {
+  color: var(--garden-link);
+}
+
+@media (max-width: 719.98px) {
+  .archive-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+
+  .archive-tags {
+    justify-content: flex-start;
+  }
+}

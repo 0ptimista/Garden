@@ -1,0 +1,243 @@
+---
+title: "分类标签及其含义"
+description: "想不到关联之前就不打标签；一旦种下新标签，都会在这里写清它的边界与来历。"
+date: "2025-09-30 16:24"
+categories: ['guide']
+aliases:
+  - /pages/categories-and-tags.html
+toc: false
+comments: false
+listing:
+  id: tags-listing
+  contents: ../categories/tags.yaml
+  template: ./categories-and-tags.ejs.md
+  feed: false
+  sort-ui: false
+  filter-ui: false
+draft: false
+---
+
+:::{#tags-listing}
+:::
+
+<style>
+.tags-unregistered-alert {
+  background: var(--garden-surface-raised);
+  border: 1px dashed var(--garden-link);
+  border-radius: 0.45rem;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.tags-unregistered-alert[hidden] { display: none; }
+.tags-unregistered-title { color: var(--garden-link); font-weight: 650; margin-bottom: 0.3rem; }
+.tags-unregistered-list { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+
+/* 单列、统一节奏：每个标签 = 标题行 + 说明 + 一行线索 */
+.tags-grid {
+  border-top: 1px solid var(--garden-border-strong);
+  margin-top: 1.25rem;
+}
+
+.tag-card {
+  border-bottom: 1px solid var(--garden-border);
+  padding: 1.5rem 0 1.35rem;
+}
+
+.tag-card-head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+#tags-directory .tag-card-name {
+  border: 0;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  padding: 0;
+}
+
+#tags-directory .tag-card-name .anchorjs-link { display: none !important; }
+
+#tags-directory .tag-card-name a {
+  color: var(--garden-inline-link);
+  text-decoration: none;
+}
+
+#tags-directory .tag-card-name a:hover {
+  background-color: var(--garden-inline-link-hover-bg);
+  color: var(--garden-inline-link-hover);
+}
+
+.tag-card-kind {
+  color: var(--garden-muted);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.tag-card-all {
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 999px;
+  color: var(--garden-muted);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  padding: 0.12rem 0.6rem;
+  text-decoration: none;
+}
+
+.tag-card-all:hover { border-color: var(--garden-link); color: var(--garden-link); }
+
+#tags-directory .tag-card-desc {
+  color: var(--garden-muted);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.75;
+  margin: 0;
+  text-align: start;
+}
+
+.tag-card-trail {
+  color: var(--garden-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.82rem;
+  gap: 0.25rem 1.5rem;
+  line-height: 1.6;
+  margin-top: 0.7rem;
+}
+
+.tag-card-trail:empty { display: none; }
+
+.tag-trail-row {
+  display: inline-flex;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.tag-trail-label { white-space: nowrap; }
+.tag-trail-label.is-seed { color: var(--garden-link); font-weight: 600; }
+
+.tag-trail-link {
+  color: var(--garden-inline-link);
+  text-decoration: none;
+}
+
+.tag-trail-link:hover {
+  background-color: var(--garden-inline-link-hover-bg);
+  color: var(--garden-inline-link-hover);
+}
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("tags-directory");
+  if (!root) return;
+
+  const normalizePath = (p) => {
+    if (!p) return "";
+    let s = decodeURIComponent(String(p)).replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    if (s.length > 1 && s.endsWith("/")) s = s.slice(0, -1);
+    return s;
+  };
+
+  const makeTrailRow = (labelText, isSeed, item) => {
+    const row = document.createElement("div");
+    row.className = "tag-trail-row";
+
+    const label = document.createElement("span");
+    label.className = isSeed ? "tag-trail-label is-seed" : "tag-trail-label";
+    label.textContent = labelText;
+
+    const link = document.createElement("a");
+    link.className = "tag-trail-link no-external";
+    link.href = item.url;
+    link.textContent = item.title;
+
+    row.append(label, link);
+
+    return row;
+  };
+
+  fetch("/assets/data/content-index.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data) return;
+
+            const tagStats = data.tagStats || {};
+      const tagOrigins = data.tagOrigins || {};
+      const unregistered = Array.isArray(data.unregisteredTags) ? data.unregisteredTags : [];
+
+      for (const countEl of root.querySelectorAll("[data-tag-count]")) {
+        const id = countEl.dataset.tagCount;
+        const count = tagStats[id]?.count ?? tagOrigins[id]?.count ?? 0;
+        countEl.textContent = count > 0 ? `${count} 篇` : "暂无内容";
+      }
+
+      const currentPath = normalizePath(window.location.pathname);
+
+      for (const trailEl of root.querySelectorAll("[data-tag-trail]")) {
+        const id = trailEl.dataset.tagTrail;
+        const origin = tagOrigins[id];
+        const latest = tagStats[id]?.latest;
+
+        trailEl.textContent = "";
+
+        if (origin && origin.url && normalizePath(origin.url) !== currentPath) {
+          trailEl.appendChild(makeTrailRow("🫘 种子篇", true, origin));
+        }
+
+        if (
+          latest &&
+          latest.url &&
+          normalizePath(latest.url) !== currentPath &&
+          (!origin || normalizePath(latest.url) !== normalizePath(origin.url))
+        ) {
+          trailEl.appendChild(makeTrailRow("最近一篇", false, latest));
+        }
+
+      }
+
+      const alertBox = document.getElementById("tags-unregistered-alert");
+      if (alertBox && unregistered.length > 0) {
+        alertBox.textContent = "";
+        const title = document.createElement("div");
+        title.className = "tags-unregistered-title";
+        title.textContent = "⚠️ 发现尚未补充说明的新标签（推送至 main 时会拦截构建）";
+        alertBox.appendChild(title);
+
+        const tip = document.createElement("div");
+        tip.textContent = "请先在 categories/tags.yaml 中补充以下标签的含义说明：";
+        alertBox.appendChild(tip);
+
+        const ul = document.createElement("ul");
+        ul.className = "tags-unregistered-list";
+        for (const u of unregistered) {
+          const li = document.createElement("li");
+          const link = document.createElement("a");
+          link.className = "no-external";
+          link.href = `/time-machine.html#category=${encodeURIComponent(u.id)}`;
+          link.textContent = `#${u.id}`;
+          li.appendChild(link);
+          li.append(` — ${u.reason}（${(u.files || []).join(", ")}）`);
+          ul.appendChild(li);
+        }
+        alertBox.appendChild(ul);
+        alertBox.hidden = false;
+      }
+    })
+    .catch(() => {});
+})();
+</script>

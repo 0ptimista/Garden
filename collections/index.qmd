@@ -39,3 +39,15 @@ YOU ARE WHAT YOU READ.
 <div class="home-category-entry">→ [查看全部](/pages/toolbox.qmd){.no-external}</div>
 :::
 ::::
+
+<style>
+main.content .home-category p {
+  color: var(--garden-muted);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.62;
+  margin: 0;
+  text-align: start;
+}
+</style>

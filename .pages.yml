@@ -116,28 +116,40 @@ content:
         label: 正文
         type: rich-text
 
-  - name: categories
-    label: 分类页面 (categories)
-    type: collection
-    path: categories
-    filename: "{primary}.qmd"
-    format: yaml-frontmatter
-    view:
-      fields: [title, description]
-      primary: title
+  - name: tags
+    label: 分类标签字典 (tags)
+    type: file
+    path: categories/tags.yaml
+    format: yaml
+    list:
+      collapsible:
+        collapsed: false
+        summary: "{id} — {label}"
     fields:
-      - name: title
-        label: 分类英文名
+      - name: id
+        label: 标签英文 ID
         type: string
         required: true
-      - name: description
-        label: 分类说明
+        description: 文章 categories 字段使用的英文短名，如 tome-of-xp / tools
+      - name: label
+        label: 中文短名
         type: string
-      - name: body
-        label: 正文
-        type: code
-        options:
-          language: markdown
+        required: true
+        description: 如 实践经验 / 工具
+      - name: summary
+        label: 一句话简介
+        type: string
+        required: true
+        description: 用于分类聚合页副标题及首页标签卡片
+      - name: description
+        label: 详细含义与来历
+        type: text
+        required: true
+        description: 展示在 /posts/categories-and-tags，支持行内 Markdown 链接与强调
+      - name: show_on_home
+        label: 在首页「根据标签游览」展示
+        type: boolean
+        default: false
 
   - name: eats
     label: 餐厅清单 (eats)

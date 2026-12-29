@@ -4,7 +4,7 @@ description: "从2022年中开始，到2025年终结束，这份寿命3年半的
 date: "2025-12-30 20:53"
 date-modified: 2026-01-12 11:37
 tbl-cap-location: bottom
-categories: ['first-time']
+categories: ['tome-of-xp']
 ---
 这是自己第一次经历裁员，公司以不再续签的理由结束了雇佣关系。
 

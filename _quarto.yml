@@ -91,6 +91,7 @@ format:
       light: arrow
       dark: codehighlight-dark.json
     respect-user-color-scheme: true
+    css: assets/css/page-chrome.css
     toc: true
     html-math-method: mathml
     canonical-url: true

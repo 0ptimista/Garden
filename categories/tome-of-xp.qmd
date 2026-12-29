@@ -3,10 +3,10 @@ title: tome-of-xp
 description: "个人实践后的经验记录，偏向做过之后的复盘和心得。"
 page-layout: full
 toc: false
-body-class: category-page
+author: ""
 listing:
   id: category-posts
-  contents: [../posts/**/*.qmd, ../pages/**/*.qmd]
+  contents: ../posts/**/*.qmd
   include:
     categories: tome-of-xp
   sort: date desc
@@ -15,8 +15,7 @@ listing:
     - date
     - title
     - categories
-    - reading-time
-  type: table
+  template: ./archive.ejs.md
   categories: false
   sort-ui: false
   filter-ui: false

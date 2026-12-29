@@ -907,7 +907,8 @@ body:has(.garden-home) #title-block-header:empty {
   outline-offset: 2px;
 }
 
-.garden-home h2 {
+.garden-home h2,
+.home-tags-heading {
   color: $brand-ink;
   font-size: clamp(1.55rem, 3vw, 2rem);
   line-height: 1.2;
@@ -1085,6 +1086,7 @@ body:has(.garden-home) #title-block-header:empty {
 }
 
 .home-popular-meta {
+  margin-bottom: 2rem;
   margin-top: 0.7rem;
 }
 

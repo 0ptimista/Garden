@@ -1,0 +1,4 @@
+date-format: "YYYY-MM-DD"
+format:
+  html:
+    appendix-style: none

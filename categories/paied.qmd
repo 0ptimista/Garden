@@ -3,10 +3,10 @@ title: paied
 description: "需要付费或带有付费属性的文章。"
 page-layout: full
 toc: false
-body-class: category-page
+author: ""
 listing:
   id: category-posts
-  contents: [../posts/**/*.qmd, ../pages/**/*.qmd]
+  contents: ../posts/**/*.qmd
   include:
     categories: paied
   sort: date desc
@@ -15,8 +15,7 @@ listing:
     - date
     - title
     - categories
-    - reading-time
-  type: table
+  template: ./archive.ejs.md
   categories: false
   sort-ui: false
   filter-ui: false

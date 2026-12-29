@@ -1,9 +1,14 @@
 ---
-title: Time Machine
+title: 时间线
+description: 所有文章，按时间倒序排列。
 page-layout: full
 author: ''
+date-format: "YYYY-MM-DD"
+format:
+  html:
+    appendix-style: none
 listing:
-  contents: [posts, pages]
+  contents: [posts]
   sort: date desc
   fields:
   - date
@@ -13,5 +18,4 @@ listing:
   categories: true
   sort-ui: true
   filter-ui: true
-
 ---

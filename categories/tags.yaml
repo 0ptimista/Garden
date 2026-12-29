@@ -1,0 +1,54 @@
+# 站点分类标签唯一数据源（Single Source of Truth）
+# 新增标签时请先在此登记说明：
+# - pre-render 会自动校验全站文章/页面标签是否均在此登记且包含说明
+# - pre-render 会自动生成或同步 categories/<id>.qmd 聚合页
+# - /posts/categories-and-tags 与首页「根据标签游览」均由此文件驱动
+
+- id: guide
+  label: 指南
+  summary: 花园指南类文章，用来说明站点设计和浏览方式。
+  description: |-
+    本花园的指南类文章，帮助你了解花园的某些设计和浏览方式（比如这一篇）。
+  show_on_home: true
+
+- id: tome-of-xp
+  label: 实践经验
+  summary: 个人实践后的经验记录，偏向做过之后的复盘和心得。
+  description: |-
+    表示个人实践后的经验。`tome of xp` 一词来源于 Dota2 游戏物品[知识之书](https://dota2.fandom.com/zh/wiki/%E7%9F%A5%E8%AF%86%E4%B9%8B%E4%B9%A6)（tome of knowledge），和游戏中[经验值](https://en.wikipedia.org/wiki/Experience_point)（xp）的组合。
+  show_on_home: true
+
+- id: tools
+  label: 工具
+  summary: 把文章中提到的对象视为一种工具，关注它能解决什么问题。
+  description: |-
+    表示自己将文章中提到的对象*视为*一种工具，关注它能解决什么问题。
+  show_on_home: true
+
+- id: mypick
+  label: 正在使用
+  summary: 经过自己对比和筛选后留下的选择，通常会和 tools 一起出现。
+  description: |-
+    表示经过自己对比筛选后的内容，通常会和 `tools` 一起使用。
+  show_on_home: true
+
+- id: money
+  label: 钱
+  summary: 和钱、个人投资、资产配置、现金流和风险有关的内容。
+  description: |-
+    主要是和钱有关的内容，包括个人投资（组合）、资产配置、现金流和风险。
+  show_on_home: true
+
+- id: worklog
+  label: 工作内容
+  summary: 工作中的思考、问题定位、工程实践和解决办法。
+  description: |-
+    属于在工作中的思考、问题定位、工程实践和一些问题的解决办法。
+  show_on_home: true
+
+- id: paied
+  label: 付费
+  summary: 需要付费或带有付费属性的文章。
+  description: |-
+    需要付费或带有付费属性的文章。
+  show_on_home: false

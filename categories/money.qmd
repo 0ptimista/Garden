@@ -3,10 +3,10 @@ title: money
 description: "和钱、个人投资、资产配置、现金流和风险有关的内容。"
 page-layout: full
 toc: false
-body-class: category-page
+author: ""
 listing:
   id: category-posts
-  contents: [../posts/**/*.qmd, ../pages/**/*.qmd]
+  contents: ../posts/**/*.qmd
   include:
     categories: money
   sort: date desc
@@ -15,8 +15,7 @@ listing:
     - date
     - title
     - categories
-    - reading-time
-  type: table
+  template: ./archive.ejs.md
   categories: false
   sort-ui: false
   filter-ui: false

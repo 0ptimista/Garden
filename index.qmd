@@ -30,6 +30,12 @@ listing:
   feed: false
   sort-ui: false
   filter-ui: false
+- id: home-categories
+  contents: categories/tags.yaml
+  template: categories/home-categories.ejs.md
+  feed: false
+  sort-ui: false
+  filter-ui: false
 adsense:
   enable-ads: false
 format:
@@ -45,7 +51,7 @@ format:
 
 这个名字来自我对「[数字花园](https://maggieappleton.com/garden-history/)」的理解：一个完全由自己掌控的网络空间，像花园一样随意生长，对互联网上的任何人开放。
 
-有时候内容会被<strong>标签</strong>标记——标签是分类的好工具，但会谨慎使用：想不到关联之前，就不打。已有的标签和它们的意思，你可以在<a href="/pages/categories-and-tags.qmd">这里</a>找到。
+有时候内容会被<strong>标签</strong>标记——标签是分类的好工具，但会谨慎使用：想不到关联之前，就不打。已有的标签和它们的意思，你可以在<a href="/posts/categories-and-tags.qmd">这里</a>找到。
 
 一些技术细节：网站是用[Quarto](https://quarto.org/)做的——当时工作上要写带数据图表的报告，它正好合适，就顺手给自己也用了。浅色配色取自我很喜欢的博客 <a href="https://entropicthoughts.com/index">Entropic Thoughts</a>，第一次看到就觉得读着很舒服。另外因为认同 yihong 的<a href="https://github.com/yihong0618/gitblog/issues/177#issue-682267456">观点</a>，所以该网站是托管在 GitHub 上的。
 :::
@@ -296,68 +302,9 @@ format:
 
 ::::
 
-## 根据标签游览
-:::: {.home-category-grid}
-::: {.home-category}
-<div class="home-category-kind">指南</div>
-
-### [guide](categories/guide.qmd){.no-external}
-
-花园指南类文章，用来说明站点设计和浏览方式。
-
-<div class="home-category-entry">最近一篇：[分类标签及其含义](pages/categories-and-tags.qmd){.no-external}</div>
+## 根据标签游览 {.home-tags-heading}
+:::{#home-categories}
 :::
-
-::: {.home-category}
-<div class="home-category-kind">实践经验</div>
-
-### [tome-of-xp](/categories/tome-of-xp.qmd){.no-external}
-
-个人实践后的经验记录，偏向做过之后的复盘和心得。
-
-<div class="home-category-entry" data-category-latest="tome-of-xp">最近一篇：[2026年，gap但值得的一年](posts/2026-gap-year-in-japan.qmd){.no-external}</div>
-:::
-
-::: {.home-category}
-<div class="home-category-kind">工具</div>
-
-### [tools](/categories/tools.qmd){.no-external}
-
-把文章中提到的对象视为一种工具，关注它能解决什么问题。
-
-<div class="home-category-entry" data-category-latest="tools">最近一篇：[用记账工具回答：我现在有多少钱](posts/how-i-use-percento/index.qmd){.no-external}</div>
-:::
-
-::: {.home-category}
-<div class="home-category-kind">正在使用</div>
-
-### [mypick](categories/mypick.qmd){.no-external}
-
-经过自己对比和筛选后留下的选择，通常会和 tools 一起出现。
-
-<div class="home-category-entry" data-category-latest="mypick">最近一篇：[Komari: 个人轻量VPS监控面板](posts/komari-vps-monitoring.qmd){.no-external}</div>
-:::
-
-::: {.home-category}
-<div class="home-category-kind">钱</div>
-
-### [money](categories/money.qmd){.no-external}
-
-和钱、个人投资、资产配置、现金流和风险有关的内容。
-
-<div class="home-category-entry" data-category-latest="money">最近一篇：[请认真对待自己的钱](posts/take-money-seriously/index.qmd){.no-external}</div>
-:::
-
-::: {.home-category}
-<div class="home-category-kind">工作内容</div>
-
-### [worklog](categories/worklog.qmd){.no-external}
-
-工作中的思考、问题定位、工程实践和解决办法。
-
-<div class="home-category-entry" data-category-latest="worklog">最近一篇：[引用：关于AWS DynamoDB中断分析](posts/quote-aws-dynamodb-outage-stpa.qmd){.no-external}</div>
-:::
-::::
 
 <script>
 (() => {
@@ -367,12 +314,15 @@ format:
   fetch("/assets/data/content-index.json")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
-      const items = Array.isArray(data?.items) ? data.items : [];
-      if (!items.length) return;
+      if (!data) return;
+      const items = Array.isArray(data.items) ? data.items : [];
+      const tagStats = data.tagStats || {};
 
       for (const el of entries) {
         const cat = el.dataset.categoryLatest;
-        const latest = items.find((item) => Array.isArray(item.categories) && item.categories.includes(cat));
+        const latest =
+          tagStats[cat]?.latest ||
+          items.find((item) => Array.isArray(item.categories) && item.categories.includes(cat));
         if (!latest) continue;
 
         const a = document.createElement("a");
