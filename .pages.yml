@@ -272,3 +272,124 @@ content:
                 - { value: tome-of-xp, label: "tome-of-xp — 实践经验" }
                 - { value: tools, label: "tools — 工具" }
                 - { value: worklog, label: "worklog — 工作内容" }
+
+  - name: experiments
+    label: 我的实验 (experiments)
+    type: file
+    path: experiments/experiments.yaml
+    format: yaml
+    list: true
+    fields:
+      - name: id
+        label: 标识
+        type: string
+        required: true
+        description: 英文短名，如 aapl-upgrade / btc-dca / hype-dca
+      - name: title
+        label: 实验名称
+        type: string
+        required: true
+      - name: symbol
+        label: 标的代码
+        type: string
+        required: true
+        description: 自动抓价用代码，如 AAPL / BTC / HYPE
+      - name: asset_type
+        label: 资产类型
+        type: select
+        options:
+          values:
+            - { value: stock, label: "stock — 股票" }
+            - { value: crypto, label: "crypto — 加密货币" }
+      - name: status
+        label: 状态
+        type: select
+        default: active
+        options:
+          values:
+            - { value: active, label: "进行中" }
+            - { value: paused, label: "已暂停" }
+            - { value: completed, label: "已结束" }
+      - name: platform
+        label: 平台
+        type: string
+      - name: started
+        label: 开始日期
+        type: date
+        options:
+          format: "yyyy-MM-dd"
+      - name: summary
+        label: 一句话简介（可选）
+        type: string
+        description: 可留空，详细说明推荐直接在 experiments/index.qmd 中用 Markdown 编写
+      - name: trades
+        label: 交易明细（逐笔模式，适合低频如 AAPL）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} · ${price}"
+        fields:
+          - name: date
+            label: 买入日期
+            type: date
+            required: true
+            options:
+              format: "yyyy-MM-dd"
+          - name: price
+            label: 成交单价 (USD)
+            type: number
+            required: true
+          - name: shares
+            label: 数量 / 股数
+            type: number
+            description: 与「投入金额」二选一填写即可，另一项自动计算
+          - name: amount
+            label: 投入金额 (USD)
+            type: number
+            description: 与「数量 / 股数」二选一填写即可，另一项自动计算
+          - name: note
+            label: 备注
+            type: string
+      - name: snapshots
+        label: 持仓快照（汇总模式，适合高频每日定投如 BTC / HYPE）
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} · 均价 ${avg_price}"
+        fields:
+          - name: date
+            label: 快照日期
+            type: date
+            required: true
+            options:
+              format: "yyyy-MM-dd"
+          - name: avg_price
+            label: 平均成本价 (USD)
+            type: number
+            description: 直接填交易所显示的平均价格即可（只填此项即自动脱敏，不暴露总金额）
+          - name: total_cost
+            label: 累计投入金额 (USD)
+            type: number
+            description: 可选；留空则自动脱敏，仅展示均价与收益率
+          - name: total_shares
+            label: 累计持仓数量
+            type: number
+            description: 可选；不公开仓位大小时留空即可
+      - name: related_posts
+        label: 关联文章
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: 文章标题
+            type: string
+            required: true
+          - name: url
+            label: 站内路径
+            type: string
+            required: true

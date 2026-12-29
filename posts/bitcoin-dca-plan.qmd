@@ -1,8 +1,13 @@
 ---
-title: "比特币定投计划"
-date: "2025-08-18 14:23"
-categories: ['money']
+title: 比特币定投计划
+date: 2025-08-18 14:23
+categories:
+  - money
+date-modified: 2026-12-29T14:26:00
 ---
+::: {.callout-tip title='提示'}
+可以在[我的实验](/experiments/#btc-dca)里跟踪计划进展。
+:::
 
 最近时常会思考一个问题：每年生日，如果给自己准备礼物的话，应该准备什么？
 

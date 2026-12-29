@@ -10,6 +10,7 @@ project:
     - "pages/**/*.qmd"
     - "categories/**/*.qmd"
     - "collections/**/*.qmd"
+    - "experiments/**/*.qmd"
     - "!drafts/"
     - "!include/"
   preview:

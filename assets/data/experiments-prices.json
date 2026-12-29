@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-28T15:21:53.167Z",
+  "prices": {
+    "AAPL": {
+      "price": 343.84,
+      "currency": "USD",
+      "source": "yahoo"
+    },
+    "BTC": {
+      "price": 48629.5,
+      "currency": "USD",
+      "source": "okx"
+    }
+  }
+}

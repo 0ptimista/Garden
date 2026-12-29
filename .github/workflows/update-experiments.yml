@@ -1,0 +1,39 @@
+name: Update Experiments Prices
+
+on:
+  schedule:
+    # Daily at 22:15 UTC (after US stock market close)
+    - cron: "15 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch latest public prices
+        run: node scripts/update-experiments.mjs
+
+      - name: Commit updated price snapshot if changed
+        run: |
+          if git diff --quiet assets/data/experiments-prices.json; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/experiments-prices.json
+          git commit -m "chore: update experiments price snapshot"
+          git push origin main

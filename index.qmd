@@ -70,6 +70,7 @@ format:
 
 - [关于我](/pages/about.qmd)
 - [我的收藏](/collections/)
+- [我的实验](/experiments/)
 - [按时间顺序浏览](/time-machine.qmd)
 
 ```{=html}

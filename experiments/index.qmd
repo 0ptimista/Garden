@@ -1,0 +1,361 @@
+---
+title: 我的实验
+description: 一些小实验，可能没什么用。
+page-layout: full
+toc: false
+author: ""
+listing:
+  id: experiments-list
+  contents: ./experiments.yaml
+  template: ./experiments.ejs.md
+  sort-ui: false
+  filter-ui: false
+draft: false
+---
+
+
+:::{#experiments-list}
+:::
+
+::: {.exp-detail data-for="aapl-upgrade"}
+
+:::
+
+::: {.exp-detail data-for="btc-dca"}
+
+:::
+
+<style>
+#exp-root .exp-summary,
+#exp-root .exp-empty,
+#exp-root .exp-detail p {
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--garden-muted);
+  text-align: left;
+  margin: 0 0 0.45rem;
+}
+
+#exp-root .exp-detail p:last-child {
+  margin-bottom: 0;
+}
+
+.exp-detail-slot[hidden],
+main.content > .exp-detail {
+  display: none;
+}
+
+.exp-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.exp-card {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--garden-border);
+  border-radius: 0.5rem;
+  background: var(--garden-surface-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.exp-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.exp-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+#exp-root .exp-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.3rem;
+  font-weight: 650;
+}
+
+.exp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--garden-border-strong);
+  color: var(--garden-muted);
+}
+
+.exp-status.is-active {
+  border-color: rgba(34, 139, 87, 0.4);
+  color: #1f7a4c;
+  background: rgba(34, 139, 87, 0.08);
+}
+
+body.quarto-dark .exp-status.is-active {
+  color: #6ee7a8;
+  background: rgba(110, 231, 168, 0.12);
+}
+
+.exp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.8rem;
+  color: var(--garden-muted);
+}
+
+.exp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.exp-stats.is-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.exp-stat {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--garden-border);
+  border-radius: 0.4rem;
+  background: var(--garden-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.exp-stat-label {
+  font-size: 0.76rem;
+  color: var(--garden-muted);
+}
+
+.exp-stat-value {
+  font-size: 1.25rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.exp-stat-value.is-pos {
+  color: #1f7a4c;
+}
+
+.exp-stat-value.is-neg {
+  color: #c23b22;
+}
+
+body.quarto-dark .exp-stat-value.is-pos {
+  color: #6ee7a8;
+}
+
+body.quarto-dark .exp-stat-value.is-neg {
+  color: #f87171;
+}
+
+.exp-stat-sub {
+  font-size: 0.75rem;
+  color: var(--garden-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-table-wrap {
+  overflow-x: auto;
+}
+
+.exp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.exp-table th,
+.exp-table td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--garden-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.exp-table th {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--garden-muted);
+  white-space: nowrap;
+}
+
+.exp-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.exp-table .is-num,
+.exp-table .is-date {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.exp-table .is-num {
+  text-align: right;
+}
+
+.exp-table .is-note {
+  color: var(--garden-muted);
+  min-width: 14rem;
+}
+
+.exp-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--garden-border);
+  font-size: 0.82rem;
+}
+
+.exp-related-label {
+  color: var(--garden-muted);
+}
+
+@media (max-width: 760px) {
+  .exp-stats,
+  .exp-stats.is-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exp-card {
+    padding: 1rem;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const fmtMoney = (n) => {
+    if (!Number.isFinite(n)) return "—";
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+
+  const fmtPct = (n) => {
+    if (!Number.isFinite(n)) return "—";
+    const sign = n > 0 ? "+" : "";
+    return `${sign}${(n * 100).toFixed(2)}%`;
+  };
+
+  const fmtDate = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  };
+
+  const formatDuration = (dateStr) => {
+    const m = String(dateStr || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (!m) return "";
+    const start = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    const now = new Date();
+    if (start > now) return "";
+
+    let years = now.getFullYear() - start.getFullYear();
+    let months = now.getMonth() - start.getMonth();
+    let days = now.getDate() - start.getDate();
+
+    if (days < 0) {
+      days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      months -= 1;
+    }
+    if (months < 0) {
+      months += 12;
+      years -= 1;
+    }
+
+    const parts = [];
+    if (years > 0) parts.push(`${years}年`);
+    if (months > 0 || years > 0) parts.push(`${months}个月`);
+    parts.push(`${days}天`);
+    return parts.join("");
+  };
+
+  const hydrateDurations = () => {
+    document.querySelectorAll("[data-started]").forEach((el) => {
+      const text = formatDuration(el.dataset.started);
+      if (text) el.textContent = text;
+    });
+  };
+
+  const mountDetails = () => {
+    document.querySelectorAll(".exp-detail[data-for]").forEach((block) => {
+      if (!block.textContent.trim() && !block.querySelector("img, ul, ol, table")) {
+        return;
+      }
+      const targetId = block.dataset.for;
+      const slot = document.querySelector(`[data-exp-detail-slot="${targetId}"]`);
+      if (!slot) return;
+      slot.appendChild(block);
+      slot.hidden = false;
+    });
+  };
+
+  const hydratePrices = () => {
+    mountDetails();
+    hydrateDurations();
+    const cards = [...document.querySelectorAll("[data-exp-card]")];
+    if (!cards.length) return;
+
+    fetch("/assets/data/experiments-prices.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((snapshot) => {
+        if (!snapshot || !snapshot.prices) return;
+        const updatedLabel = fmtDate(snapshot.updatedAt);
+
+        for (const card of cards) {
+          const symbol = card.dataset.symbol;
+          const avgPrice = Number(card.dataset.avgPrice);
+          const entry = snapshot.prices[symbol];
+          const latestPrice = Number(entry?.price);
+
+          if (!Number.isFinite(latestPrice) || latestPrice <= 0) continue;
+
+          const latestEl = card.querySelector('[data-field="latest-price"]');
+          const updatedEl = card.querySelector('[data-field="price-updated"]');
+          const returnEl = card.querySelector('[data-field="return-pct"]');
+
+          if (latestEl) latestEl.textContent = fmtMoney(latestPrice);
+          if (updatedEl) {
+            updatedEl.textContent = updatedLabel
+              ? `更新于 ${updatedLabel}`
+              : "公开收盘价";
+          }
+
+          if (Number.isFinite(avgPrice) && avgPrice > 0 && returnEl) {
+            const ret = (latestPrice - avgPrice) / avgPrice;
+            returnEl.textContent = fmtPct(ret);
+            returnEl.classList.toggle("is-pos", ret > 0);
+            returnEl.classList.toggle("is-neg", ret < 0);
+          }
+        }
+      })
+      .catch(() => {});
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hydratePrices, { once: true });
+  } else {
+    hydratePrices();
+  }
+})();
+</script>
