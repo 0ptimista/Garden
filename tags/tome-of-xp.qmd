@@ -1,6 +1,8 @@
 ---
 title: tome-of-xp
 description: "个人实践后的经验记录，偏向做过之后的复盘和心得。"
+aliases:
+  - /categories/tome-of-xp.html
 page-layout: full
 toc: false
 author: ""

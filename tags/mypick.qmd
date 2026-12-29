@@ -1,6 +1,8 @@
 ---
-title: tools
-description: "把文章中提到的对象视为一种工具，关注它能解决什么问题。"
+title: mypick
+description: "经过自己对比和筛选后留下的选择，通常会和 tools 一起出现。"
+aliases:
+  - /categories/mypick.html
 page-layout: full
 toc: false
 author: ""
@@ -8,7 +10,7 @@ listing:
   id: category-posts
   contents: ../posts/**/*.qmd
   include:
-    categories: tools
+    categories: mypick
   sort: date desc
   feed: true
   fields:

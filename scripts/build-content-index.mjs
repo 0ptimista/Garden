@@ -1,9 +1,10 @@
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const POSTS_DIR = "posts";
-const CATEGORIES_DIR = "categories";
-const TAGS_YAML_FILE = process.env.TAGS_YAML_FILE || "categories/tags.yaml";
+const TAGS_DIR = "tags";
+const TAGS_YAML_FILE = process.env.TAGS_YAML_FILE || "tags/tags.yaml";
+const PAGES_CMS_FILE = ".pages.yml";
 const OUTPUT_FILE = "assets/data/content-index.json";
 
 const scalarKeys = new Set(["title", "description", "date", "draft"]);
@@ -267,6 +268,8 @@ function buildCategoryPageQmd(tag) {
   return `---
 title: ${tag.id}
 description: ${JSON.stringify(summaryText)}
+aliases:
+  - /categories/${tag.id}.html
 page-layout: full
 toc: false
 author: ""
@@ -293,10 +296,14 @@ listing:
 }
 
 async function syncCategoryPages(registeredTags) {
-  await mkdir(CATEGORIES_DIR, { recursive: true });
+  await mkdir(TAGS_DIR, { recursive: true });
+  const validFiles = new Set();
+
   for (const tag of registeredTags) {
     if (!tag.id) continue;
-    const targetPath = path.join(CATEGORIES_DIR, `${tag.id}.qmd`);
+    const filename = `${tag.id}.qmd`;
+    validFiles.add(filename);
+    const targetPath = path.join(TAGS_DIR, filename);
     const expected = buildCategoryPageQmd(tag);
     let existing = null;
     try {
@@ -308,6 +315,50 @@ async function syncCategoryPages(registeredTags) {
       await writeFile(targetPath, expected, "utf8");
       console.log(`[tags] Synced category listing page: ${targetPath}`);
     }
+  }
+
+  if (validFiles.size > 0) {
+    const entries = await readdir(TAGS_DIR, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isFile() || !entry.name.endsWith(".qmd") || validFiles.has(entry.name)) {
+        continue;
+      }
+      const obsoletePath = path.join(TAGS_DIR, entry.name);
+      const content = await readFile(obsoletePath, "utf8");
+      if (content.includes("id: category-posts")) {
+        await unlink(obsoletePath);
+        console.log(`[tags] Removed obsolete tag listing page: ${obsoletePath}`);
+      }
+    }
+  }
+}
+
+async function syncPagesCmsTagOptions(registeredTags) {
+  const sorted = [...registeredTags]
+    .filter((t) => t.id && t.label)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  if (sorted.length === 0) return;
+
+  let existing;
+  try {
+    existing = await readFile(PAGES_CMS_FILE, "utf8");
+  } catch {
+    return;
+  }
+
+  const pattern =
+    /(^\s*- name: (?:categories|related)\r?\n\s*label: (?:分类标签|关联站内标签)\r?\n\s*type: select\r?\n\s*options:\r?\n\s*multiple: true\r?\n(\s*)values:\r?\n)((?:\2  - \{ value: [^\r\n]+\r?\n?)*)/gm;
+
+  const updated = existing.replace(pattern, (_full, header, valuesIndent) => {
+    const lines = sorted
+      .map((t) => `${valuesIndent}  - { value: ${t.id}, label: ${JSON.stringify(`${t.id} — ${t.label}`)} }\n`)
+      .join("");
+    return `${header}${lines}`;
+  });
+
+  if (updated !== existing) {
+    await writeFile(PAGES_CMS_FILE, updated, "utf8");
+    console.log(`[tags] Synced tag dropdown options in ${PAGES_CMS_FILE}`);
   }
 }
 
@@ -370,16 +421,16 @@ for (const entry of rawTags) {
   const description = String(entry.description || "").trim();
 
   if (!id) {
-    registryErrors.push("categories/tags.yaml 中存在缺少 id 的条目。");
+    registryErrors.push("tags/tags.yaml 中存在缺少 id 的条目。");
     continue;
   }
   if (registeredMap.has(id)) {
-    registryErrors.push(`categories/tags.yaml 中存在重复的标签 id: "${id}"。`);
+    registryErrors.push(`tags/tags.yaml 中存在重复的标签 id: "${id}"。`);
     continue;
   }
   if (!label || !description) {
     registryErrors.push(
-      `标签 "${id}" 在 categories/tags.yaml 中缺少 ${!label ? "label（中文短名）" : "description（详细含义说明）"}。`,
+      `标签 "${id}" 在 tags/tags.yaml 中缺少 ${!label ? "label（中文短名）" : "description（详细含义说明）"}。`,
     );
   }
 
@@ -426,14 +477,14 @@ for (const item of items) {
   }
 }
 
-// Identify any tags used in posts that are missing from categories/tags.yaml or lack description
+// Identify any tags used in posts that are missing from tags/tags.yaml or lack description
 const unregisteredTags = [];
 for (const [cat, files] of tagUsageFiles.entries()) {
   const reg = registeredMap.get(cat);
   if (!reg || !reg.description) {
     unregisteredTags.push({
       id: cat,
-      reason: !reg ? "未在 categories/tags.yaml 中登记" : "缺少 description 含义说明",
+      reason: !reg ? "未在 tags/tags.yaml 中登记" : "缺少 description 含义说明",
       count: files.length,
       files,
     });
@@ -457,13 +508,17 @@ if (registryErrors.length > 0 || unregisteredTags.length > 0) {
   console.warn(`  -> 请在 ${TAGS_YAML_FILE} 中补充对应标签的说明。\n`);
 
   if (isStrict) {
-    console.error("❌ [tags] 正式环境构建要求所有使用的标签均已在 categories/tags.yaml 填写完整说明，构建已中止。");
+    console.error("❌ [tags] 正式环境构建要求所有使用的标签均已在 tags/tags.yaml 填写完整说明，构建已中止。");
     process.exit(1);
   }
 }
 
-// Sync categories/<id>.qmd for registered tags
-await syncCategoryPages([...registeredMap.values()]);
+// Sync tags/<id>.qmd and .pages.yml dropdowns when running against the canonical registry
+if (!process.env.TAGS_YAML_FILE) {
+  const registeredList = [...registeredMap.values()];
+  await syncCategoryPages(registeredList);
+  await syncPagesCmsTagOptions(registeredList);
+}
 
 await mkdir(path.dirname(OUTPUT_FILE), { recursive: true });
 await writeFile(

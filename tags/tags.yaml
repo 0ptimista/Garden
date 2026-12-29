@@ -1,7 +1,7 @@
 # 站点分类标签唯一数据源（Single Source of Truth）
 # 新增标签时请先在此登记说明：
-# - pre-render 会自动校验全站文章/页面标签是否均在此登记且包含说明
-# - pre-render 会自动生成或同步 categories/<id>.qmd 聚合页
+# - pre-render 会自动校验全站文章标签是否均在此登记且包含说明
+# - pre-render 会自动生成或同步 tags/<id>.qmd 聚合页
 # - /posts/categories-and-tags 与首页「根据标签游览」均由此文件驱动
 
 - id: guide

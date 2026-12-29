@@ -1,6 +1,8 @@
 ---
-title: worklog
-description: "工作中的思考、问题定位、工程实践和解决办法。"
+title: money
+description: "和钱、个人投资、资产配置、现金流和风险有关的内容。"
+aliases:
+  - /categories/money.html
 page-layout: full
 toc: false
 author: ""
@@ -8,7 +10,7 @@ listing:
   id: category-posts
   contents: ../posts/**/*.qmd
   include:
-    categories: worklog
+    categories: money
   sort: date desc
   feed: true
   fields:

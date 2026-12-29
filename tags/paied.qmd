@@ -1,6 +1,8 @@
 ---
-title: money
-description: "和钱、个人投资、资产配置、现金流和风险有关的内容。"
+title: paied
+description: "需要付费或带有付费属性的文章。"
+aliases:
+  - /categories/paied.html
 page-layout: full
 toc: false
 author: ""
@@ -8,7 +10,7 @@ listing:
   id: category-posts
   contents: ../posts/**/*.qmd
   include:
-    categories: money
+    categories: paied
   sort: date desc
   feed: true
   fields:

@@ -127,10 +127,29 @@
   margin-bottom: 0.25rem;
 }
 
+.quarto-title .quarto-categories a.quarto-category {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.quarto-title .quarto-categories a.quarto-category:hover {
+  opacity: 1;
+  border-color: var(--garden-link);
+  color: var(--garden-link);
+  text-decoration: none;
+}
+
 .post-seed-note-tag {
   font-size: 0.74rem;
   font-weight: 600;
   color: inherit;
+  text-decoration: none;
+}
+
+.post-seed-note-tag:hover {
+  color: var(--garden-link);
+  text-decoration: underline;
 }
 
 .post-seed-note-body {
@@ -243,6 +262,11 @@
 .seed-dialog-tag {
   font-weight: 650;
   color: var(--garden-link);
+  text-decoration: none;
+}
+
+.seed-dialog-tag:hover {
+  text-decoration: underline;
 }
 
 .seed-dialog-link {
@@ -320,8 +344,23 @@
     }
   };
 
+  const linkifyCategoryPills = () => {
+    const pills = [...document.querySelectorAll(".quarto-title .quarto-categories .quarto-category")];
+    for (const pill of pills) {
+      if (pill.tagName === "A") continue;
+      const cat = (pill.textContent || "").trim();
+      if (!cat) continue;
+      const a = document.createElement("a");
+      a.className = "quarto-category no-external";
+      a.href = `/tags/${encodeURIComponent(cat)}.html`;
+      a.textContent = cat;
+      pill.replaceWith(a);
+    }
+  };
+
   const initRelated = async () => {
     mountInsideMain();
+    linkifyCategoryPills();
 
     try {
       const [indexRes, popularRes] = await Promise.all([
@@ -369,8 +408,9 @@
         const tagsEl = document.createElement("div");
         tagsEl.className = "post-seed-note-tags";
         for (const cat of seedMatches) {
-          const t = document.createElement("span");
-          t.className = "post-seed-note-tag";
+          const t = document.createElement("a");
+          t.className = "post-seed-note-tag no-external";
+          t.href = `/tags/${encodeURIComponent(cat)}.html`;
           t.textContent = `#${cat}`;
           tagsEl.appendChild(t);
         }
@@ -423,8 +463,9 @@
 
               const row = document.createElement("div");
               row.className = "seed-dialog-row";
-              const tagEl = document.createElement("span");
-              tagEl.className = "seed-dialog-tag";
+              const tagEl = document.createElement("a");
+              tagEl.className = "seed-dialog-tag no-external";
+              tagEl.href = `/tags/${encodeURIComponent(cat)}.html`;
               tagEl.textContent = `#${cat}`;
               const metaEl = document.createElement("span");
               const datePart = String(info.date || "").slice(0, 10);

@@ -73,7 +73,7 @@
               <% const searchBlob = [p.title, p.site, p.author, p.comment, group.category, related.join(" ")].filter(Boolean).join(" ").toLowerCase(); %>
               <li class="lib-item" data-cat="<%= slug %>" data-search="<%= searchBlob %>">
                 <div class="lib-item-main">
-                  <a class="lib-item-title" href="<%= p.href %>" target="_blank" rel="noopener noreferrer">
+                  <a class="lib-item-title no-external" href="<%= p.href %>" target="_blank" rel="noopener noreferrer">
                     <span><%= p.title %></span><span class="lib-ext-arrow" aria-hidden="true">↗</span>
                   </a>
                   <div class="lib-item-meta">
@@ -81,7 +81,7 @@
                     <% if (p.author) { %><span><%= p.author %></span><% } %>
                     <% if (p.added) { %><span class="lib-item-date"><%= p.added %></span><% } %>
                     <% for (const rel of related) { %>
-                      <a class="lib-rel-tag no-external" href="/categories/<%= rel %>.html">#<%= rel %></a>
+                      <a class="lib-rel-tag no-external" href="/tags/<%= rel %>.html">#<%= rel %></a>
                     <% } %>
                   </div>
                   <% if (p.comment) { %>
@@ -106,7 +106,7 @@
         <li class="lib-item lib-item-timeline" data-cat="<%= p._slug %>" data-search="<%= searchBlob %>">
           <div class="lib-timeline-date"><%= p.added || "—" %></div>
           <div class="lib-item-main">
-            <a class="lib-item-title" href="<%= p.href %>" target="_blank" rel="noopener noreferrer">
+            <a class="lib-item-title no-external" href="<%= p.href %>" target="_blank" rel="noopener noreferrer">
               <span><%= p.title %></span><span class="lib-ext-arrow" aria-hidden="true">↗</span>
             </a>
             <div class="lib-item-meta">
@@ -114,7 +114,7 @@
               <% if (p.site) { %><span><%= p.site %></span><% } %>
               <% if (p.author) { %><span><%= p.author %></span><% } %>
               <% for (const rel of related) { %>
-                <a class="lib-rel-tag no-external" href="/categories/<%= rel %>.html">#<%= rel %></a>
+                <a class="lib-rel-tag no-external" href="/tags/<%= rel %>.html">#<%= rel %></a>
               <% } %>
             </div>
             <% if (p.comment) { %>

@@ -1,6 +1,8 @@
 ---
-title: guide
-description: "花园指南类文章，用来说明站点设计和浏览方式。"
+title: worklog
+description: "工作中的思考、问题定位、工程实践和解决办法。"
+aliases:
+  - /categories/worklog.html
 page-layout: full
 toc: false
 author: ""
@@ -8,7 +10,7 @@ listing:
   id: category-posts
   contents: ../posts/**/*.qmd
   include:
-    categories: guide
+    categories: worklog
   sort: date desc
   feed: true
   fields:

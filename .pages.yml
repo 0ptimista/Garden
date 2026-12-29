@@ -119,7 +119,7 @@ content:
   - name: tags
     label: 分类标签字典 (tags)
     type: file
-    path: categories/tags.yaml
+    path: tags/tags.yaml
     format: yaml
     list:
       collapsible:

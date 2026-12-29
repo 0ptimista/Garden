@@ -13,7 +13,7 @@
       <a class="archive-title no-external" href="<%- item.path %>"><%= item.title %></a>
       <span class="archive-tags">
         <% for (const tag of tagsOf(item)) { %>
-          <a class="archive-tag no-external" href="/categories/<%- tag %>.html">#<%- tag %></a>
+          <a class="archive-tag no-external" href="/tags/<%- tag %>.html">#<%- tag %></a>
         <% } %>
       </span>
     </li>

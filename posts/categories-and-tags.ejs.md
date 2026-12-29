@@ -30,10 +30,10 @@
       <article class="tag-card" id="tag-<%- item.id %>" data-tag-id="<%- item.id %>">
         <div class="tag-card-head">
           <h2 class="tag-card-name">
-            <a class="no-external" href="/categories/<%- item.id %>.html">#<%- item.id %></a>
+            <a class="no-external" href="/tags/<%- item.id %>.html">#<%- item.id %></a>
           </h2>
           <span class="tag-card-kind"><%- item.label %></span>
-          <a class="tag-card-all no-external" href="/categories/<%- item.id %>.html">
+          <a class="tag-card-all no-external" href="/tags/<%- item.id %>.html">
             <span data-tag-count="<%- item.id %>">查看全部</span> →
           </a>
         </div>

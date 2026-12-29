@@ -217,9 +217,8 @@ draft: false
 }
 
 .lib-item-title {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.26rem;
+  display: inline;
+  align-self: flex-start;
   font-size: 0.98rem;
   font-weight: 550;
   line-height: 1.42;
@@ -231,9 +230,10 @@ draft: false
 }
 
 .lib-ext-arrow {
+  margin-left: 0.26rem;
   font-size: 0.76em;
   opacity: 0.4;
-  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .lib-item-title:hover .lib-ext-arrow {

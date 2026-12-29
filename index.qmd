@@ -30,9 +30,9 @@ listing:
   feed: false
   sort-ui: false
   filter-ui: false
-- id: home-categories
-  contents: categories/tags.yaml
-  template: categories/home-categories.ejs.md
+- id: home-tags
+  contents: tags/tags.yaml
+  template: tags/home-tags.ejs.md
   feed: false
   sort-ui: false
   filter-ui: false
@@ -303,7 +303,7 @@ format:
 ::::
 
 ## 根据标签游览 {.home-tags-heading}
-:::{#home-categories}
+:::{#home-tags}
 :::
 
 <script>

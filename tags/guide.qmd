@@ -1,6 +1,8 @@
 ---
-title: paied
-description: "需要付费或带有付费属性的文章。"
+title: guide
+description: "花园指南类文章，用来说明站点设计和浏览方式。"
+aliases:
+  - /categories/guide.html
 page-layout: full
 toc: false
 author: ""
@@ -8,7 +10,7 @@ listing:
   id: category-posts
   contents: ../posts/**/*.qmd
   include:
-    categories: paied
+    categories: guide
   sort: date desc
   feed: true
   fields:

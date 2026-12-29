@@ -9,7 +9,7 @@ toc: false
 comments: false
 listing:
   id: tags-listing
-  contents: ../categories/tags.yaml
+  contents: ../tags/tags.yaml
   template: ./categories-and-tags.ejs.md
   feed: false
   sort-ui: false
@@ -219,7 +219,7 @@ draft: false
         alertBox.appendChild(title);
 
         const tip = document.createElement("div");
-        tip.textContent = "请先在 categories/tags.yaml 中补充以下标签的含义说明：";
+        tip.textContent = "请先在 tags/tags.yaml 中补充以下标签的含义说明：";
         alertBox.appendChild(tip);
 
         const ul = document.createElement("ul");

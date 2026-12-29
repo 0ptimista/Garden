@@ -8,7 +8,7 @@ project:
     - "*.qmd"
     - "posts/**/*.qmd"
     - "pages/**/*.qmd"
-    - "categories/**/*.qmd"
+    - "tags/**/*.qmd"
     - "collections/**/*.qmd"
     - "experiments/**/*.qmd"
     - "!drafts/"
