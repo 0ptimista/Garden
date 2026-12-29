@@ -2,9 +2,11 @@ format:
   html:
     template: _templates/template.html
     css: ../assets/css/post-layout.css
-    include-after-body: bottom_ads.html
+    include-after-body:
+      - ../include/_related-posts.html
+      - bottom_ads.html
 margin-footer: ../include/_post-margin.html
-page-navigation: true
+page-navigation: false
 comments:
   giscus:
     repo: 0ptimista/Garden

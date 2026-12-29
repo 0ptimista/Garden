@@ -1,0 +1,239 @@
+<section class="post-related" id="garden-post-related" aria-label="继续阅读" hidden>
+  <header class="post-related-header">
+    <h2 class="post-related-title">继续阅读</h2>
+    <a class="post-related-all no-external" href="/time-machine.html">全部文章 →</a>
+  </header>
+  <div class="post-related-grid" id="garden-post-related-grid"></div>
+</section>
+
+<style>
+.post-related {
+  margin: 2.5rem 0 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--garden-border);
+}
+
+.post-related[hidden] {
+  display: none;
+}
+
+.post-related-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+#garden-post-related .post-related-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 1rem;
+  font-weight: 650;
+  color: inherit;
+}
+
+.post-related-all {
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.82rem;
+  color: var(--garden-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.post-related-all:hover {
+  color: var(--garden-link);
+}
+
+.post-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.post-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--garden-border);
+  border-radius: 0.45rem;
+  background: var(--garden-surface-raised);
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.post-related-card:hover {
+  border-color: var(--garden-link);
+  transform: translateY(-1px);
+}
+
+.post-related-card-title {
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: inherit;
+}
+
+.post-related-card:hover .post-related-card-title {
+  color: var(--garden-link);
+}
+
+.post-related-card-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.75rem;
+  color: var(--garden-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-related-card-tag {
+  padding: 0.08rem 0.42rem;
+  border: 1px solid var(--garden-border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .post-related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const section = document.getElementById("garden-post-related");
+  const grid = document.getElementById("garden-post-related-grid");
+  if (!section || !grid) return;
+
+  const normalizePath = (p) => {
+    if (!p) return "";
+    let s = decodeURIComponent(String(p)).replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    if (s.length > 1 && s.endsWith("/")) s = s.slice(0, -1);
+    return s;
+  };
+
+  const fmtMonth = (dateStr) => {
+    const m = String(dateStr || "").match(/^(\d{4}-\d{2})/);
+    return m ? m[1] : "";
+  };
+
+  const mountInsideMain = () => {
+    const main = document.querySelector("main.content");
+    if (!main) return;
+    const appendix = main.querySelector("#quarto-appendix");
+    if (appendix) {
+      appendix.before(section);
+    } else {
+      main.appendChild(section);
+    }
+  };
+
+  const initRelated = async () => {
+    mountInsideMain();
+
+    try {
+      const [indexRes, popularRes] = await Promise.all([
+        fetch("/assets/data/content-index.json"),
+        fetch("/assets/data/popular-posts.json").catch(() => null),
+      ]);
+      if (!indexRes.ok) return;
+
+      const indexData = await indexRes.json();
+      const items = Array.isArray(indexData?.items) ? indexData.items : [];
+      if (items.length < 2) return;
+
+      const popularRanks = new Map();
+      if (popularRes && popularRes.ok) {
+        const popData = await popularRes.json();
+        const popItems = Array.isArray(popData?.items) ? popData.items : [];
+        popItems.forEach((p, idx) => {
+          popularRanks.set(normalizePath(p.url), popItems.length - idx);
+        });
+      }
+
+      const currentPath = normalizePath(window.location.pathname);
+      const currentItem = items.find((item) => {
+        if (normalizePath(item.url) === currentPath) return true;
+        return Array.isArray(item.aliases) && item.aliases.some((a) => normalizePath(a) === currentPath);
+      });
+
+      const currentCats = new Set(Array.isArray(currentItem?.categories) ? currentItem.categories : []);
+
+      const scored = items
+        .filter((item) => {
+          if (currentItem && item.url === currentItem.url) return false;
+          return normalizePath(item.url) !== currentPath;
+        })
+        .map((item) => {
+          const cats = Array.isArray(item.categories) ? item.categories : [];
+          const shared = cats.filter((c) => currentCats.has(c));
+          const popBonus = popularRanks.get(normalizePath(item.url)) || 0;
+          return {
+            item,
+            shared,
+            score: shared.length * 100 + popBonus,
+            date: String(item.date || ""),
+          };
+        })
+        .sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return b.date.localeCompare(a.date);
+        })
+        .slice(0, 3);
+
+      if (!scored.length) return;
+
+      grid.textContent = "";
+      for (const { item, shared } of scored) {
+        const card = document.createElement("a");
+        card.className = "post-related-card no-external";
+        card.href = item.url;
+
+        const title = document.createElement("div");
+        title.className = "post-related-card-title";
+        title.textContent = item.title;
+        card.appendChild(title);
+
+        const meta = document.createElement("div");
+        meta.className = "post-related-card-meta";
+
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = fmtMonth(item.date);
+        meta.appendChild(dateSpan);
+
+        const badgeTag = shared[0] || (Array.isArray(item.categories) && item.categories[0]);
+        if (badgeTag) {
+          const tagSpan = document.createElement("span");
+          tagSpan.className = "post-related-card-tag";
+          tagSpan.textContent = `#${badgeTag}`;
+          meta.appendChild(tagSpan);
+        }
+
+        card.appendChild(meta);
+        grid.appendChild(card);
+      }
+
+      section.hidden = false;
+    } catch (_err) {
+      // Fail silently if index cannot be loaded
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRelated, { once: true });
+  } else {
+    initRelated();
+  }
+})();
+</script>
