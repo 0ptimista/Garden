@@ -3,6 +3,7 @@ format:
     template: _templates/template.html
     css: ../assets/css/post-layout.css
     include-after-body:
+      - ../include/share-button.html
       - ../include/_related-posts.html
       - bottom_ads.html
 margin-footer: ../include/_post-margin.html

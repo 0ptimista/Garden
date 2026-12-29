@@ -17,6 +17,7 @@ project:
     port: 9999
     browser: false
   resources:
+    - "assets/css/**"
     - "assets/data/**"
     - "assets/images/**"
     - "assets/favicons/apple-touch-icon.png"
@@ -24,7 +25,6 @@ project:
     - "assets/js/**"
     - "assets/social/**"
     - ads.txt
-    - title-block.html
     - robots.txt
 execute:
   freeze: auto
@@ -84,11 +84,7 @@ format:
   html:
     link-external-icon: true
     link-external-newwindow: true
-    # template-partials:
-    #   - title-block.html
     theme:
-      # light: [solar,style-light.scss]
-      # light: [zephyr,style-light.scss]
       light: [cosmo,brand,style-light.scss]
       dark: [cosmo,brand,style-dark.scss]
     syntax-highlighting:
@@ -108,6 +104,5 @@ format:
     include-before-body:
       - include/tagmanager-body.html
     include-after-body:
-      - include/share-button.html
       - include/ko-fi.html
       - include/quarto-a11y-fixes.html

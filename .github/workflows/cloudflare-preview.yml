@@ -47,6 +47,10 @@ jobs:
       - name: Install render dependencies
         run: pip install jupyter matplotlib
 
+      - name: Refresh experiments price snapshot
+        continue-on-error: true
+        run: node scripts/update-experiments.mjs
+
       - name: Render Quarto preview
         uses: quarto-dev/quarto-actions/render@v2
         with:

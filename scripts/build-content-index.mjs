@@ -163,11 +163,27 @@ for (const file of files) {
 
 items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
+const tagOrigins = {};
+for (const item of [...items].reverse()) {
+  for (const cat of item.categories) {
+    if (!tagOrigins[cat]) {
+      tagOrigins[cat] = {
+        url: item.url,
+        title: item.title,
+        date: item.date,
+        count: 0,
+      };
+    }
+    tagOrigins[cat].count += 1;
+  }
+}
+
 await mkdir(path.dirname(OUTPUT_FILE), { recursive: true });
 await writeFile(
   OUTPUT_FILE,
   `${JSON.stringify({
     generatedAt: new Date().toISOString(),
+    tagOrigins,
     items,
   }, null, 2)}\n`,
 );
