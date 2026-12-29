@@ -103,6 +103,187 @@
   white-space: nowrap;
 }
 
+.post-seed-note {
+  border-left: 2px solid var(--garden-link);
+  box-sizing: border-box;
+  color: var(--garden-muted);
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  padding: 0.15rem 0 0.15rem 0.75rem;
+}
+
+.post-seed-note-title {
+  color: var(--garden-link);
+  font-size: 0.78rem;
+  font-weight: 650;
+  margin-bottom: 0.25rem;
+}
+
+.post-seed-note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.post-seed-note-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.post-seed-note-body {
+  opacity: 0.88;
+}
+
+.post-seed-note-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--garden-link);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.post-seed-note-btn:hover {
+  text-decoration: underline;
+}
+
+.seed-dialog {
+  width: min(560px, calc(100vw - 2rem));
+  max-height: 80vh;
+  padding: 0;
+  border: 1px solid var(--garden-border-strong);
+  border-radius: 0.55rem;
+  background: var(--garden-surface);
+  color: inherit;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.seed-dialog::backdrop {
+  background: rgba(15, 12, 10, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.seed-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+}
+
+.seed-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--garden-border);
+  font-family: var(--bs-font-sans-serif);
+}
+
+.seed-dialog-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+.seed-dialog-close {
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--garden-border);
+  border-radius: 0.3rem;
+  background: transparent;
+  color: var(--garden-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.seed-dialog-close:hover {
+  border-color: var(--garden-link);
+  color: var(--garden-link);
+}
+
+.seed-dialog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 1.15rem 0.85rem;
+  overflow-y: auto;
+  font-family: var(--bs-font-sans-serif);
+}
+
+.seed-dialog-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--garden-border);
+}
+
+.seed-dialog-item:last-child {
+  border-bottom: 0;
+}
+
+.seed-dialog-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--garden-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.seed-dialog-tag {
+  font-weight: 650;
+  color: var(--garden-link);
+}
+
+.seed-dialog-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.seed-dialog-link:hover {
+  color: var(--garden-link);
+  text-decoration: underline;
+}
+
+.seed-dialog-current {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--garden-border-strong);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--garden-muted);
+  vertical-align: middle;
+}
+
+/* On desktop (>=1200px) sit at the top of the right sidenotes column */
+@media (min-width: 1200px) {
+  .garden-post-sidenotes > .post-seed-note {
+    position: relative;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* On narrower screens (<1200px) stay as a light quiet note under the title */
+@media (max-width: 1199.98px) {
+  .post-seed-note {
+    margin-top: 0.85rem;
+  }
+}
+
 @media (max-width: 680px) {
   .post-related-grid {
     grid-template-columns: 1fr;
@@ -163,6 +344,153 @@
       }
 
       const currentPath = normalizePath(window.location.pathname);
+      const tagOrigins = indexData?.tagOrigins || {};
+
+      // Option C: place a quiet editorial "种子篇" margin note in the right sidenotes column
+      // on desktop (>=1200px), falling back neatly under the title on narrower viewports.
+      const pillEls = [...document.querySelectorAll(".quarto-title .quarto-categories .quarto-category")];
+      const seedMatches = pillEls
+        .map((pill) => (pill.textContent || "").trim())
+        .filter((cat) => {
+          const origin = tagOrigins[cat];
+          return origin && normalizePath(origin.url) === currentPath;
+        });
+
+      if (seedMatches.length && !document.getElementById("garden-seed-margin-note")) {
+        const noteEl = document.createElement("div");
+        noteEl.id = "garden-seed-margin-note";
+        noteEl.className = "post-seed-note";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "post-seed-note-title";
+        titleEl.textContent = "🫘 种子篇";
+        noteEl.appendChild(titleEl);
+
+        const tagsEl = document.createElement("div");
+        tagsEl.className = "post-seed-note-tags";
+        for (const cat of seedMatches) {
+          const t = document.createElement("span");
+          t.className = "post-seed-note-tag";
+          t.textContent = `#${cat}`;
+          tagsEl.appendChild(t);
+        }
+        noteEl.appendChild(tagsEl);
+
+        const bodyEl = document.createElement("div");
+        bodyEl.className = "post-seed-note-body";
+        if (seedMatches.length === 1) {
+          const count = tagOrigins[seedMatches[0]]?.count || 1;
+          bodyEl.textContent = count <= 1
+            ? "这个标签从这篇文章刚种下，目前是第 1 篇。"
+            : `这个标签从这篇文章开始长出来，目前共有 ${count} 篇。`;
+        } else {
+          bodyEl.textContent = "这些标签的第一篇文章，之后的同类记录都从这里长出来。";
+        }
+        noteEl.appendChild(bodyEl);
+
+        const openAllSeedDialog = () => {
+          let dialog = document.getElementById("garden-all-seeds-dialog");
+          if (!dialog) {
+            dialog = document.createElement("dialog");
+            dialog.id = "garden-all-seeds-dialog";
+            dialog.className = "seed-dialog";
+
+            const inner = document.createElement("div");
+            inner.className = "seed-dialog-inner";
+
+            const header = document.createElement("div");
+            header.className = "seed-dialog-header";
+            const h = document.createElement("h3");
+            h.className = "seed-dialog-title";
+            h.textContent = "🫘 全部标签的种子篇";
+            const closeBtn = document.createElement("button");
+            closeBtn.type = "button";
+            closeBtn.className = "seed-dialog-close";
+            closeBtn.textContent = "关闭";
+            closeBtn.addEventListener("click", () => dialog.close());
+            header.append(h, closeBtn);
+
+            const list = document.createElement("ul");
+            list.className = "seed-dialog-list";
+
+            const sortedOrigins = Object.entries(tagOrigins).sort((a, b) =>
+              String(a[1]?.date || "").localeCompare(String(b[1]?.date || ""))
+            );
+
+            for (const [cat, info] of sortedOrigins) {
+              const li = document.createElement("li");
+              li.className = "seed-dialog-item";
+
+              const row = document.createElement("div");
+              row.className = "seed-dialog-row";
+              const tagEl = document.createElement("span");
+              tagEl.className = "seed-dialog-tag";
+              tagEl.textContent = `#${cat}`;
+              const metaEl = document.createElement("span");
+              const datePart = String(info.date || "").slice(0, 10);
+              metaEl.textContent = `${datePart} · 共 ${info.count || 1} 篇`;
+              row.append(tagEl, metaEl);
+
+              const link = document.createElement("a");
+              link.className = "seed-dialog-link no-external";
+              link.href = info.url;
+              link.textContent = info.title;
+              if (normalizePath(info.url) === currentPath) {
+                const cur = document.createElement("span");
+                cur.className = "seed-dialog-current";
+                cur.textContent = "当前";
+                link.appendChild(cur);
+              }
+
+              li.append(row, link);
+              list.appendChild(li);
+            }
+
+            inner.append(header, list);
+            dialog.appendChild(inner);
+            dialog.addEventListener("click", (e) => {
+              if (e.target === dialog) dialog.close();
+            });
+            document.body.appendChild(dialog);
+          }
+
+          if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute("open", "");
+          }
+        };
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "post-seed-note-btn";
+        allBtn.textContent = "查看全部种子篇 →";
+        allBtn.addEventListener("click", openAllSeedDialog);
+        noteEl.appendChild(allBtn);
+
+        const wideQuery = window.matchMedia("(min-width: 1200px)");
+        const placeSeedNote = () => {
+          const content = document.querySelector("#quarto-content.page-columns");
+          const sidenotesCol = document.getElementById("garden-post-sidenotes");
+          const titleHeader = document.querySelector("#title-block-header .quarto-title");
+
+          if (wideQuery.matches && content && sidenotesCol) {
+            if (sidenotesCol.parentElement !== content) {
+              content.appendChild(sidenotesCol);
+            }
+            if (noteEl.parentElement !== sidenotesCol) {
+              sidenotesCol.prepend(noteEl);
+            }
+          } else if (titleHeader && noteEl.parentElement !== titleHeader) {
+            titleHeader.appendChild(noteEl);
+          }
+          window.dispatchEvent(new CustomEvent("garden:sidenotes-layout"));
+        };
+
+        placeSeedNote();
+        wideQuery.addEventListener("change", placeSeedNote);
+      }
+
       const currentItem = items.find((item) => {
         if (normalizePath(item.url) === currentPath) return true;
         return Array.isArray(item.aliases) && item.aliases.some((a) => normalizePath(a) === currentPath);

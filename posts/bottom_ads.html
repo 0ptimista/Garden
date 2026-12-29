@@ -137,7 +137,7 @@
 
     if (!content || !col || !wideQuery.matches) {
       document.body.classList.remove("has-sidenotes");
-      if (col) col.textContent = "";
+      if (col) col.querySelectorAll(".garden-sidenote").forEach((n) => n.remove());
       return;
     }
 
@@ -148,7 +148,8 @@
     document.body.classList.add("has-sidenotes");
 
     const colTop = col.getBoundingClientRect().top + window.scrollY;
-    let lastBottom = 0;
+    const seedNote = col.querySelector("#garden-seed-margin-note");
+    let lastBottom = seedNote ? seedNote.offsetTop + seedNote.offsetHeight + 18 : 0;
 
     items.forEach((li, index) => {
       const num = li.id.replace("fn", "") || String(index + 1);
@@ -187,7 +188,7 @@
 
   const clearAndRender = () => {
     const col = document.getElementById("garden-post-sidenotes");
-    if (col) col.textContent = "";
+    if (col) col.querySelectorAll(".garden-sidenote").forEach((n) => n.remove());
     renderSidenotes();
   };
 
@@ -203,6 +204,7 @@
   }
   window.addEventListener("load", clearAndRender, { once: true });
   window.addEventListener("resize", schedule, { passive: true });
+  window.addEventListener("garden:sidenotes-layout", schedule);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(clearAndRender);
   }
