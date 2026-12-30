@@ -336,13 +336,59 @@ draft: false
     const emptyEl = document.getElementById("lib-empty");
     const groupedWrap = document.getElementById("lib-grouped");
     const timelineWrap = document.getElementById("lib-timeline");
+    const timelineList = document.getElementById("lib-timeline-list");
     const viewBtns = [...root.querySelectorAll(".lib-view-btn")];
     const chips = [...root.querySelectorAll(".lib-chip")];
-    const catPills = [...root.querySelectorAll(".lib-cat-pill")];
     const sections = [...groupedWrap.querySelectorAll(".lib-section")];
     const groupedItems = [...groupedWrap.querySelectorAll(".lib-item")];
-    const timelineItems = [...timelineWrap.querySelectorAll(".lib-item")];
     const totalCount = groupedItems.length;
+
+    for (const item of groupedItems) {
+      item._search = `${item.textContent || ""} ${item.dataset.catLabel || ""}`.toLowerCase();
+    }
+
+    let timelineItems = [];
+    const ensureTimelineBuilt = () => {
+      if (timelineItems.length > 0 || !timelineList) return;
+      const sorted = [...groupedItems].sort((a, b) =>
+        String(b.dataset.added || "").localeCompare(String(a.dataset.added || ""))
+      );
+      const fragment = document.createDocumentFragment();
+      const created = [];
+
+      for (const srcItem of sorted) {
+        const clone = srcItem.cloneNode(true);
+        clone.hidden = false;
+        clone.classList.add("lib-item-timeline");
+
+        const dateEl = document.createElement("div");
+        dateEl.className = "lib-timeline-date";
+        dateEl.textContent = srcItem.dataset.added || "—";
+        clone.prepend(dateEl);
+
+        const metaEl = clone.querySelector(".lib-item-meta");
+        if (metaEl) {
+          metaEl.querySelector(".lib-item-date")?.remove();
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "lib-cat-pill";
+          pill.dataset.cat = srcItem.dataset.cat || "";
+          pill.textContent = srcItem.dataset.catLabel || "";
+          pill.addEventListener("click", () => {
+            activeCat = pill.dataset.cat;
+            applyFilters(true);
+          });
+          metaEl.prepend(pill);
+        }
+
+        clone._search = srcItem._search;
+        fragment.appendChild(clone);
+        created.push(clone);
+      }
+
+      timelineList.appendChild(fragment);
+      timelineItems = created;
+    };
 
     let activeCat = "__all__";
     let activeView = "grouped";
@@ -373,6 +419,10 @@ draft: false
       const rawQuery = (searchInput?.value || "").trim();
       const query = rawQuery.toLowerCase();
 
+      if (activeView === "timeline") {
+        ensureTimelineBuilt();
+      }
+
       groupedWrap.hidden = activeView !== "grouped";
       timelineWrap.hidden = activeView !== "timeline";
 
@@ -394,7 +444,7 @@ draft: false
 
           for (const item of items) {
             const matchesCat = activeCat === "__all__" || item.dataset.cat === activeCat;
-            const matchesQuery = !query || (item.dataset.search || "").includes(query);
+            const matchesQuery = !query || (item._search || "").includes(query);
             const show = matchesCat && matchesQuery;
             item.hidden = !show;
             if (show) secVisible += 1;
@@ -408,7 +458,7 @@ draft: false
       } else {
         for (const item of timelineItems) {
           const matchesCat = activeCat === "__all__" || item.dataset.cat === activeCat;
-          const matchesQuery = !query || (item.dataset.search || "").includes(query);
+          const matchesQuery = !query || (item._search || "").includes(query);
           const show = matchesCat && matchesQuery;
           item.hidden = !show;
           if (show) visible += 1;
@@ -445,13 +495,6 @@ draft: false
       chip.addEventListener("click", () => {
         const cat = chip.dataset.cat;
         activeCat = (cat === activeCat && cat !== "__all__") ? "__all__" : cat;
-        applyFilters(true);
-      });
-    });
-
-    catPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        activeCat = pill.dataset.cat;
         applyFilters(true);
       });
     });

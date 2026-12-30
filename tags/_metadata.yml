@@ -1,4 +1,6 @@
 date-format: "YYYY-MM-DD"
+adsense:
+  enable-ads: false
 format:
   html:
     appendix-style: none

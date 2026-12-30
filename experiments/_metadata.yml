@@ -1,3 +1,5 @@
+adsense:
+  enable-ads: false
 format:
   html:
     appendix-style: none

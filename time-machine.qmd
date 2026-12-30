@@ -4,6 +4,8 @@ description: 所有文章，按时间倒序排列。
 page-layout: full
 author: ''
 date-format: "YYYY-MM-DD"
+adsense:
+  enable-ads: false
 format:
   html:
     appendix-style: none

@@ -1,6 +1,11 @@
 ---
 title: 嗨呀！怎么逛到这里了?
 author: ""
+adsense:
+  enable-ads: false
+format:
+  html:
+    appendix-style: none
 ---
 
 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 🚧 

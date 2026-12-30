@@ -12,6 +12,7 @@ _freeze/
 **/*.quarto_ipynb
 
 /assets/data/content-index.json
+/assets/data/home-tags.yaml
 **/.wrangler/
 
 /.quarto/

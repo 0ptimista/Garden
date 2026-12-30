@@ -31,7 +31,7 @@ listing:
   sort-ui: false
   filter-ui: false
 - id: home-tags
-  contents: tags/tags.yaml
+  contents: assets/data/home-tags.yaml
   template: tags/home-tags.ejs.md
   feed: false
   sort-ui: false
@@ -256,7 +256,7 @@ format:
     const search = document.querySelector("#quarto-search");
     const themeTools = document.querySelector(".quarto-navbar-tools");
 
-    if (!target || (!search && !themeTools)) {
+    if (!target) {
       return false;
     }
 
@@ -270,32 +270,41 @@ format:
       target.appendChild(themeTools);
     }
 
-    document.body.classList.add("home-tools-in-margin");
-    return true;
+    const hasSearch = Boolean(target.querySelector("#quarto-search"));
+    const hasTheme = Boolean(target.querySelector(".quarto-navbar-tools"));
+    if (hasSearch || hasTheme) {
+      document.body.classList.add("home-tools-in-margin");
+    }
+    return hasSearch && hasTheme;
   };
 
-  const startMoving = () => {
-    let attempts = 0;
-    const retry = () => {
-      if (moveHomeTools() || attempts > 24) {
-        return;
+  const watchHomeTools = () => {
+    if (moveHomeTools() || !("MutationObserver" in window)) {
+      return;
+    }
+    const header = document.getElementById("quarto-header") || document.body;
+    const observer = new MutationObserver(() => {
+      if (moveHomeTools()) {
+        observer.disconnect();
       }
-      attempts += 1;
-      window.setTimeout(retry, 100);
-    };
-    retry();
+    });
+    observer.observe(header, { childList: true, subtree: true });
+    window.addEventListener("load", () => {
+      moveHomeTools();
+      observer.disconnect();
+    }, { once: true });
   };
 
   ensureRecentPostsPagination();
+  moveHomeTools();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       ensureRecentPostsPagination();
-      startMoving();
-    });
+      watchHomeTools();
+    }, { once: true });
   } else {
-    ensureRecentPostsPagination();
-    startMoving();
+    watchHomeTools();
   }
 })();
 </script>
@@ -305,34 +314,3 @@ format:
 ## 根据标签游览 {.home-tags-heading}
 :::{#home-tags}
 :::
-
-<script>
-(() => {
-  const entries = [...document.querySelectorAll(".home-category-entry[data-category-latest]")];
-  if (!entries.length) return;
-
-  fetch("/assets/data/content-index.json")
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (!data) return;
-      const items = Array.isArray(data.items) ? data.items : [];
-      const tagStats = data.tagStats || {};
-
-      for (const el of entries) {
-        const cat = el.dataset.categoryLatest;
-        const latest =
-          tagStats[cat]?.latest ||
-          items.find((item) => Array.isArray(item.categories) && item.categories.includes(cat));
-        if (!latest) continue;
-
-        const a = document.createElement("a");
-        a.className = "no-external";
-        a.href = latest.url;
-        a.textContent = latest.title;
-        el.textContent = "最近一篇：";
-        el.appendChild(a);
-      }
-    })
-    .catch(() => {});
-})();
-</script>

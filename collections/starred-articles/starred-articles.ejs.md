@@ -1,23 +1,10 @@
 ```{=html}
 <%
-  const allPosts = [];
+  let totalCount = 0;
   for (const group of items) {
-    const slug = group.slug || group.category;
     const posts = Array.isArray(group.posts) ? group.posts : [];
-    for (const p of posts) {
-      allPosts.push({
-        ...p,
-        _cat: group.category,
-        _slug: slug,
-      });
-    }
+    totalCount += posts.length;
   }
-  const totalCount = allPosts.length;
-  const timelinePosts = [...allPosts].sort((a, b) => {
-    const da = String(a.added || "");
-    const db = String(b.added || "");
-    return db.localeCompare(da);
-  });
 %>
 <div class="lib-root" id="lib-root">
   <div class="lib-controls">
@@ -44,8 +31,8 @@
       <% for (const group of items) { %>
         <% const slug = group.slug || group.category; %>
         <% const count = Array.isArray(group.posts) ? group.posts.length : 0; %>
-        <button type="button" class="lib-chip" data-cat="<%= slug %>">
-          <%= group.category %> <span class="lib-chip-count"><%= count %></span>
+        <button type="button" class="lib-chip" data-cat="<%- slug %>">
+          <%- group.category %> <span class="lib-chip-count"><%= count %></span>
         </button>
       <% } %>
     </div>
@@ -55,14 +42,14 @@
     <% for (const group of items) { %>
       <% const slug = group.slug || group.category; %>
       <% const posts = Array.isArray(group.posts) ? group.posts : []; %>
-      <section class="lib-section" id="<%= slug %>" data-cat="<%= slug %>">
+      <section class="lib-section" id="<%- slug %>" data-cat="<%- slug %>">
         <header class="lib-section-header">
           <h2 class="lib-section-title">
-            <span><%= group.category %></span>
+            <span><%- group.category %></span>
             <span class="lib-section-count" data-section-count><%= posts.length %></span>
           </h2>
           <% if (group.description) { %>
-            <p class="lib-section-desc"><%= group.description %></p>
+            <p class="lib-section-desc"><%- group.description %></p>
           <% } %>
         </header>
 
@@ -70,22 +57,21 @@
           <ol class="lib-list">
             <% for (const p of posts) { %>
               <% const related = Array.isArray(p.related) ? p.related : []; %>
-              <% const searchBlob = [p.title, p.site, p.author, p.comment, group.category, related.join(" ")].filter(Boolean).join(" ").toLowerCase(); %>
-              <li class="lib-item" data-cat="<%= slug %>" data-search="<%= searchBlob %>">
+              <li class="lib-item" data-cat="<%- slug %>" data-cat-label="<%- group.category %>" data-added="<%- p.added || '' %>">
                 <div class="lib-item-main">
-                  <a class="lib-item-title no-external" href="<%= p.href %>" target="_blank" rel="noopener noreferrer">
-                    <span><%= p.title %></span><span class="lib-ext-arrow" aria-hidden="true">↗</span>
+                  <a class="lib-item-title no-external" href="<%- p.href %>" target="_blank" rel="noopener noreferrer">
+                    <span><%- p.title %></span><span class="lib-ext-arrow" aria-hidden="true">↗</span>
                   </a>
                   <div class="lib-item-meta">
-                    <% if (p.site) { %><span><%= p.site %></span><% } %>
-                    <% if (p.author) { %><span><%= p.author %></span><% } %>
-                    <% if (p.added) { %><span class="lib-item-date"><%= p.added %></span><% } %>
+                    <% if (p.site) { %><span><%- p.site %></span><% } %>
+                    <% if (p.author) { %><span><%- p.author %></span><% } %>
+                    <% if (p.added) { %><span class="lib-item-date"><%- p.added %></span><% } %>
                     <% for (const rel of related) { %>
-                      <a class="lib-rel-tag no-external" href="/tags/<%= rel %>.html">#<%= rel %></a>
+                      <a class="lib-rel-tag no-external" href="/tags/<%- rel %>.html">#<%- rel %></a>
                     <% } %>
                   </div>
                   <% if (p.comment) { %>
-                    <p class="lib-item-comment"><%= p.comment %></p>
+                    <p class="lib-item-comment"><%- p.comment %></p>
                   <% } %>
                 </div>
               </li>
@@ -99,31 +85,7 @@
   </div>
 
   <div class="lib-timeline" id="lib-timeline" hidden>
-    <ol class="lib-list lib-list-timeline">
-      <% for (const p of timelinePosts) { %>
-        <% const related = Array.isArray(p.related) ? p.related : []; %>
-        <% const searchBlob = [p.title, p.site, p.author, p.comment, p._cat, related.join(" ")].filter(Boolean).join(" ").toLowerCase(); %>
-        <li class="lib-item lib-item-timeline" data-cat="<%= p._slug %>" data-search="<%= searchBlob %>">
-          <div class="lib-timeline-date"><%= p.added || "—" %></div>
-          <div class="lib-item-main">
-            <a class="lib-item-title no-external" href="<%= p.href %>" target="_blank" rel="noopener noreferrer">
-              <span><%= p.title %></span><span class="lib-ext-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="lib-item-meta">
-              <button type="button" class="lib-cat-pill" data-cat="<%= p._slug %>"><%= p._cat %></button>
-              <% if (p.site) { %><span><%= p.site %></span><% } %>
-              <% if (p.author) { %><span><%= p.author %></span><% } %>
-              <% for (const rel of related) { %>
-                <a class="lib-rel-tag no-external" href="/tags/<%= rel %>.html">#<%= rel %></a>
-              <% } %>
-            </div>
-            <% if (p.comment) { %>
-              <p class="lib-item-comment"><%= p.comment %></p>
-            <% } %>
-          </div>
-        </li>
-      <% } %>
-    </ol>
+    <ol class="lib-list lib-list-timeline" id="lib-timeline-list"></ol>
   </div>
 
   <p class="lib-empty" id="lib-empty" hidden>没有找到符合当前条件的文章，试试切换主题或清空搜索词。</p>

@@ -4,6 +4,7 @@ project:
     - node scripts/build-content-index.mjs
   post-render:
     - node scripts/subset-bootstrap-icons.mjs
+    - node scripts/optimize-site.mjs
   render:
     - "*.qmd"
     - "posts/**/*.qmd"

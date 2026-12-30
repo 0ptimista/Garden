@@ -6,6 +6,7 @@ const TAGS_DIR = "tags";
 const TAGS_YAML_FILE = process.env.TAGS_YAML_FILE || "tags/tags.yaml";
 const PAGES_CMS_FILE = ".pages.yml";
 const OUTPUT_FILE = "assets/data/content-index.json";
+const HOME_TAGS_OUTPUT_FILE = "assets/data/home-tags.yaml";
 
 const scalarKeys = new Set(["title", "description", "date", "draft"]);
 
@@ -513,11 +514,37 @@ if (registryErrors.length > 0 || unregisteredTags.length > 0) {
   }
 }
 
-// Sync tags/<id>.qmd and .pages.yml dropdowns when running against the canonical registry
+// Sync tags/<id>.qmd, .pages.yml dropdowns, and static homepage tags YAML
 if (!process.env.TAGS_YAML_FILE) {
   const registeredList = [...registeredMap.values()];
   await syncCategoryPages(registeredList);
   await syncPagesCmsTagOptions(registeredList);
+
+  const homeTagsYaml =
+    registeredList
+      .filter((t) => t.show_on_home)
+      .map((t) => {
+        const latest = tagStats[t.id]?.latest;
+        return [
+          `- id: ${JSON.stringify(t.id)}`,
+          `  label: ${JSON.stringify(t.label)}`,
+          `  summary: ${JSON.stringify(t.summary)}`,
+          `  latest_title: ${JSON.stringify(latest?.title || "")}`,
+          `  latest_url: ${JSON.stringify(latest?.url || "")}`,
+        ].join("\n");
+      })
+      .join("\n") + "\n";
+
+  await mkdir(path.dirname(HOME_TAGS_OUTPUT_FILE), { recursive: true });
+  let existingHomeTags = null;
+  try {
+    existingHomeTags = await readFile(HOME_TAGS_OUTPUT_FILE, "utf8");
+  } catch {
+    existingHomeTags = null;
+  }
+  if (existingHomeTags !== homeTagsYaml) {
+    await writeFile(HOME_TAGS_OUTPUT_FILE, homeTagsYaml, "utf8");
+  }
 }
 
 await mkdir(path.dirname(OUTPUT_FILE), { recursive: true });

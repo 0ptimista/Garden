@@ -147,24 +147,39 @@
 
     document.body.classList.add("has-sidenotes");
 
+    // Pass 1 (Batch Read): measure container, seed note, and every footnote reference before mutating DOM
     const colTop = col.getBoundingClientRect().top + window.scrollY;
     const seedNote = col.querySelector("#garden-seed-margin-note");
     let lastBottom = seedNote ? seedNote.offsetTop + seedNote.offsetHeight + 18 : 0;
 
+    const entries = [];
     items.forEach((li, index) => {
       const num = li.id.replace("fn", "") || String(index + 1);
       const ref = document.getElementById(`fnref${num}`);
       if (!ref) return;
+      entries.push({
+        li,
+        num,
+        refTop: ref.getBoundingClientRect().top + window.scrollY - colTop,
+        note: null,
+      });
+    });
 
+    // Pass 2 (Batch Mount): replace old sidenotes and mount all new nodes in one DocumentFragment
+    col.querySelectorAll(".garden-sidenote").forEach((n) => n.remove());
+    const fragment = document.createDocumentFragment();
+
+    for (const entry of entries) {
       const note = document.createElement("div");
       note.className = "garden-sidenote";
+      note.style.top = "0px";
 
-      const clone = li.cloneNode(true);
+      const clone = entry.li.cloneNode(true);
       clone.querySelectorAll("a.footnote-back").forEach((a) => a.remove());
 
       const numSpan = document.createElement("span");
       numSpan.className = "garden-sidenote-num";
-      numSpan.textContent = num;
+      numSpan.textContent = entry.num;
 
       const firstP = clone.querySelector("p");
       if (firstP) {
@@ -177,37 +192,42 @@
         note.insertAdjacentHTML("beforeend", clone.innerHTML);
       }
 
-      const refTop = ref.getBoundingClientRect().top + window.scrollY - colTop;
-      const targetTop = Math.max(0, refTop, lastBottom);
-      note.style.top = `${targetTop}px`;
-      col.appendChild(note);
+      entry.note = note;
+      fragment.appendChild(note);
+    }
 
-      lastBottom = targetTop + note.offsetHeight + 14;
+    col.appendChild(fragment);
+
+    // Pass 3 (Batch Read Heights -> Batch Write Positions): avoid read-after-write layout thrashing
+    const heights = entries.map((entry) => entry.note.offsetHeight);
+    entries.forEach((entry, index) => {
+      const targetTop = Math.max(0, entry.refTop, lastBottom);
+      entry.note.style.top = `${targetTop}px`;
+      lastBottom = targetTop + heights[index] + 14;
     });
-  };
-
-  const clearAndRender = () => {
-    const col = document.getElementById("garden-post-sidenotes");
-    if (col) col.querySelectorAll(".garden-sidenote").forEach((n) => n.remove());
-    renderSidenotes();
   };
 
   const schedule = () => {
     if (rafId !== null) return;
-    rafId = window.requestAnimationFrame(clearAndRender);
+    rafId = window.requestAnimationFrame(renderSidenotes);
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", clearAndRender, { once: true });
+    document.addEventListener("DOMContentLoaded", renderSidenotes, { once: true });
   } else {
-    clearAndRender();
+    renderSidenotes();
   }
-  window.addEventListener("load", clearAndRender, { once: true });
+  window.addEventListener("load", renderSidenotes, { once: true });
   window.addEventListener("resize", schedule, { passive: true });
   window.addEventListener("garden:sidenotes-layout", schedule);
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(clearAndRender);
+    document.fonts.ready.then(schedule);
   }
-  wideQuery.addEventListener("change", clearAndRender);
+  wideQuery.addEventListener("change", schedule);
+
+  const mainEl = document.querySelector("main.content");
+  if (mainEl && "ResizeObserver" in window) {
+    new ResizeObserver(schedule).observe(mainEl);
+  }
 })();
 </script>

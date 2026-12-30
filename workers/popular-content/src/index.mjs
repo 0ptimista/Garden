@@ -47,7 +47,7 @@ async function servePopularJson(env) {
   return new Response(body, {
     headers: {
       "content-type": "application/json; charset=utf-8",
-      ...cacheHeaders(300),
+      ...cacheHeaders(3600),
     },
   });
 }

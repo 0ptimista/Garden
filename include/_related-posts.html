@@ -358,18 +358,26 @@
     }
   };
 
+  const fetchContentIndex = () => {
+    if (!window.__gardenContentIndexPromise) {
+      window.__gardenContentIndexPromise = fetch("/assets/data/content-index.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null);
+    }
+    return window.__gardenContentIndexPromise;
+  };
+
   const initRelated = async () => {
     mountInsideMain();
     linkifyCategoryPills();
 
     try {
-      const [indexRes, popularRes] = await Promise.all([
-        fetch("/assets/data/content-index.json"),
+      const [indexData, popularRes] = await Promise.all([
+        fetchContentIndex(),
         fetch("/assets/data/popular-posts.json").catch(() => null),
       ]);
-      if (!indexRes.ok) return;
+      if (!indexData) return;
 
-      const indexData = await indexRes.json();
       const items = Array.isArray(indexData?.items) ? indexData.items : [];
       if (items.length < 2) return;
 

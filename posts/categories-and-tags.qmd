@@ -171,8 +171,16 @@ draft: false
     return row;
   };
 
-  fetch("/assets/data/content-index.json")
-    .then((res) => (res.ok ? res.json() : null))
+  const fetchContentIndex = () => {
+    if (!window.__gardenContentIndexPromise) {
+      window.__gardenContentIndexPromise = fetch("/assets/data/content-index.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null);
+    }
+    return window.__gardenContentIndexPromise;
+  };
+
+  fetchContentIndex()
     .then((data) => {
       if (!data) return;
 
